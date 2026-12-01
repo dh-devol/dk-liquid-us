@@ -1606,7 +1606,7 @@ main:not(:has(.showroom-description-page)) .rich-text__blocks .hxxl {
     display: none;
   }
 }
-@media screen and (max-width:991px){
+@media screen and (max-width:989px){
 .header-wrapper .header__icon--menu {
     padding-left: 0px;
 }
