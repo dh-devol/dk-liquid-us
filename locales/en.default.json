@@ -558,6 +558,11 @@
       "step_one": {
         "heading": "Sign in or create an account"
       }
+    },
+    "orders": {
+      "order_status": {
+        "canceled_label": "Cancelled"
+      }
     }
   }
 }
