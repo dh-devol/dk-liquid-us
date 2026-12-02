@@ -552,5 +552,12 @@
         "confirmation_number_label": "Order confirmed"
       }
     }
+  },
+  "customer_accounts": {
+    "sign_in": {
+      "step_one": {
+        "heading": "Sign in or create an account"
+      }
+    }
   }
 }
