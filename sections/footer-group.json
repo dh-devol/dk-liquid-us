@@ -119,7 +119,7 @@
         "country_image": "shopify://shop_images/flag-UK.png",
         "currency": "United Kingdom (GBP)",
         "region": "Change to UK & Rest of World >",
-        "region_link": "https://www.devolkitchens.co.uk/home?rd=1&_gl=1*1ehm646*_ga*MjEzMzcwMTk3Ny4xNzQ5MjE3Mjc3*_ga_EK0K1BJ5QL*czE3NzYzNDUwNDUkbzM2NyRnMSR0MTc3NjM0NTA0OCRqNTckbDAkaDE2NjIyMDAwMA..",
+        "region_link": "https://www.devolkitchens.co.uk/?gbp",
         "padding_top": 64,
         "padding_bottom": 16
       }

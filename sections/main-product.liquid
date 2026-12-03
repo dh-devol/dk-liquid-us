@@ -372,7 +372,14 @@
                                     {% else %}
                                       <div class="addon-item">
                                     {% endif %}
-                                    {{ addon.featured_image | image_url: width: 150 | image_tag: width: 75, height: 75, loading: 'lazy', alt: '' }}
+                                    {% assign addon_custom_image = addon.metafields.custom.addon_custom_thumbnail.value %}
+                                    {% if addon_custom_image %}
+                                      {% assign thumb_alt = addon_custom_image.alt | default: addon.title %}
+                                      {{ addon_custom_image | image_url: width: 150 | image_tag: width: 75, height: 75, loading: 'lazy', alt: thumb_alt }}
+                                    {% else %}
+                                      {% assign thumb_alt = addon.featured_image.alt | default: addon.title %}
+                                      {{ addon.featured_image | image_url: width: 150 | image_tag: width: 75, height: 75, loading: 'lazy', alt: thumb_alt }}
+                                    {% endif %}
                                     <div class="addon-item__content">
                                       <p class="addon-item__title">{{ addon_title }}</p>
                                       <p class="addon-item__price">{{ variant.price | money }}</p>
@@ -861,6 +868,13 @@ document.addEventListener("DOMContentLoaded", () => {
           // reload page if new product is OOS, so stoq form can be loaded
           const newInventory = newProductWrapper.querySelector(".product__inventory");
           if (newInventory && newInventory.textContent.trim() === "Out of stock") {
+            hardNavigation(targetPath);
+            return;
+          }
+
+          // Inline <script> tags inserted via innerHTML don't run, so window.tileCalculator
+          // would be stale. Reload for any product with a quantity/coverage calculator.
+          if (newProductWrapper.querySelector(".quantity_coverage-main-wrapper")) {
             hardNavigation(targetPath);
             return;
           }
