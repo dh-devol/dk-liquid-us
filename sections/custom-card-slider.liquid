@@ -75,23 +75,19 @@
                 ${feature.title ? `
                   <h4 class="h1 w-five">
                     ${feature.url 
-                      ? `<a href="${feature.url}" target="_blank">${feature.title}</a>` 
+                      ? `<a href="${feature.url}" target="_blank" class="slide__link">${feature.title}</a>` 
                       : feature.title}
                   </h4>
                 ` : ''}
 
                 ${feature.image ? `
-                  <a href="${feature.url || '#'}" 
-                    class="card__image-wrapper" 
-                    target="_blank">
-                    <img 
-                      src="${feature.image}" 
-                      class="card__image"
-                      alt="${feature.title || ''}"
-                      height="100%" 
-                      width="100%"
-                    >
-                  </a>
+                  <img 
+                    src="${feature.image}" 
+                    class="card__image"
+                    alt="${feature.title || ''}"
+                    height="100%" 
+                    width="100%"
+                  >
                 ` : ''}
 
                 ${formattedDate ? `
