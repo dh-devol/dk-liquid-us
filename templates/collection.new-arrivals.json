@@ -108,7 +108,7 @@
         "product_item_xwGgQN": {
           "type": "product_item",
           "settings": {
-            "product": "fancy-boudoir-mirror"
+            "product": "the-curly-iron-hook-rack-6-hooks"
           }
         }
       },
@@ -146,26 +146,33 @@
     "custom_product_list_bLCCXc": {
       "type": "custom-product-list",
       "blocks": {
+        "product_item_MtfRyH": {
+          "type": "product_item",
+          "settings": {
+            "product": "large-devol-scented-candle-black-pomegranate"
+          }
+        },
         "product_item_dC6TVN": {
           "type": "product_item",
           "settings": {
-            "product": "amelie-doorknob-romilly-backplate"
+            "product": "vintage-bronze-limestone-sample-tile"
           }
         },
         "product_item_3Hi79z": {
           "type": "product_item",
           "settings": {
-            "product": "regency-ceiling-ring"
+            "product": "the-devol-brochure-spring-2026"
           }
         },
         "product_item_8hjByD": {
           "type": "product_item",
           "settings": {
-            "product": "shutter-dog"
+            "product": "the-devol-kitchen-signed-hardback"
           }
         }
       },
       "block_order": [
+        "product_item_MtfRyH",
         "product_item_dC6TVN",
         "product_item_3Hi79z",
         "product_item_8hjByD"
@@ -179,7 +186,7 @@
         "hide_subtitle": false,
         "image_width": "full",
         "image_ratio": "adapt",
-        "columns_desktop": 3,
+        "columns_desktop": 4,
         "column_alignment": "left",
         "show_secondary_image": true,
         "background_style": "primary",
@@ -198,20 +205,34 @@
     "custom_product_list_nmPTWn": {
       "type": "custom-product-list",
       "blocks": {
+        "product_item_ti6mFf": {
+          "type": "product_item",
+          "settings": {
+            "product": "the-weavers-hand-door-knocker"
+          }
+        },
+        "product_item_tkyUY8": {
+          "type": "product_item",
+          "settings": {
+            "product": "antique-silver-pull-handle-extra-large"
+          }
+        },
         "product_item_waPhw9": {
           "type": "product_item",
           "settings": {
-            "product": "straight-iron-hook-rack-3-hooks"
+            "product": "the-shutter-dog"
           }
         },
         "product_item_wcUBmU": {
           "type": "product_item",
           "settings": {
-            "product": "curly-iron-hook-rack-6-hooks"
+            "product": "ditsy-delft-wallpaper-swatch-pack"
           }
         }
       },
       "block_order": [
+        "product_item_ti6mFf",
+        "product_item_tkyUY8",
         "product_item_waPhw9",
         "product_item_wcUBmU"
       ],
@@ -224,7 +245,7 @@
         "hide_subtitle": false,
         "image_width": "full",
         "image_ratio": "adapt",
-        "columns_desktop": 2,
+        "columns_desktop": 4,
         "column_alignment": "left",
         "show_secondary_image": true,
         "background_style": "primary",
@@ -243,20 +264,34 @@
     "custom_product_list_WyiikV": {
       "type": "custom-product-list",
       "blocks": {
+        "product_item_tUDp3g": {
+          "type": "product_item",
+          "settings": {
+            "product": "the-fancy-boudoir-mirror"
+          }
+        },
+        "product_item_kYXqaa": {
+          "type": "product_item",
+          "settings": {
+            "product": "the-plumbers-stool"
+          }
+        },
         "product_item_rm6YJD": {
           "type": "product_item",
           "settings": {
-            "product": "cream-skirting-tiles"
+            "product": "the-bum-chair"
           }
         },
         "product_item_Cz7Lq4": {
           "type": "product_item",
           "settings": {
-            "product": "kentish-brown-skirting-tiles"
+            "product": "the-iron-pot-hanger"
           }
         }
       },
       "block_order": [
+        "product_item_tUDp3g",
+        "product_item_kYXqaa",
         "product_item_rm6YJD",
         "product_item_Cz7Lq4"
       ],
@@ -269,7 +304,7 @@
         "hide_subtitle": false,
         "image_width": "full",
         "image_ratio": "adapt",
-        "columns_desktop": 2,
+        "columns_desktop": 4,
         "column_alignment": "left",
         "show_secondary_image": true,
         "background_style": "primary",
@@ -288,26 +323,33 @@
     "custom_product_list_zBPUp4": {
       "type": "custom-product-list",
       "blocks": {
+        "product_item_6GQwDU": {
+          "type": "product_item",
+          "settings": {
+            "product": "devol-aged-brass-parthian-mini-instant-hot-tap"
+          }
+        },
         "product_item_3TKCJK": {
           "type": "product_item",
           "settings": {
-            "product": "petite-parisian-cafe-hook"
+            "product": "the-clothes-horse"
           }
         },
         "product_item_VTJLMD": {
           "type": "product_item",
           "settings": {
-            "product": "grand-parisian-cafe-hook"
+            "product": "the-laundry-maid"
           }
         },
         "product_item_xU8J9y": {
           "type": "product_item",
           "settings": {
-            "product": "edwardian-coat-hook"
+            "product": "devol-standard-single-aged-copper-sink"
           }
         }
       },
       "block_order": [
+        "product_item_6GQwDU",
         "product_item_3TKCJK",
         "product_item_VTJLMD",
         "product_item_xU8J9y"
@@ -321,7 +363,7 @@
         "hide_subtitle": false,
         "image_width": "full",
         "image_ratio": "adapt",
-        "columns_desktop": 3,
+        "columns_desktop": 4,
         "column_alignment": "left",
         "show_secondary_image": true,
         "background_style": "primary",
@@ -340,10 +382,22 @@
     "custom_product_list_MpDtJy": {
       "type": "custom-product-list",
       "blocks": {
+        "product_item_RAtptJ": {
+          "type": "product_item",
+          "settings": {
+            "product": "the-vineyard-table"
+          }
+        },
+        "product_item_bwdf9E": {
+          "type": "product_item",
+          "settings": {
+            "product": "the-victorian-washstand-with-mixer-tap-twin-mushroom-carrara-marble-worktop"
+          }
+        },
         "product_item_c6beAg": {
           "type": "product_item",
           "settings": {
-            "product": "twin-parisian-cafe-hook"
+            "product": "tuscan-farmhouse-large-single-carrara-marble-sink"
           }
         },
         "product_item_WLPPgq": {
@@ -354,6 +408,8 @@
         }
       },
       "block_order": [
+        "product_item_RAtptJ",
+        "product_item_bwdf9E",
         "product_item_c6beAg",
         "product_item_WLPPgq"
       ],
@@ -366,7 +422,7 @@
         "hide_subtitle": false,
         "image_width": "full",
         "image_ratio": "adapt",
-        "columns_desktop": 2,
+        "columns_desktop": 4,
         "column_alignment": "left",
         "show_secondary_image": true,
         "background_style": "primary",
