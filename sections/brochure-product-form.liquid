@@ -57,6 +57,7 @@
         {% if product.selected_or_first_available_variant.available == false %}
           disabled
         {% endif %}
+        aria-label="Add brochure to basket. You will be redirected to the cart."
       >
         {% if product.selected_or_first_available_variant.available %}
           {{ section.settings.button_label | default: 'Add to basket' }}
