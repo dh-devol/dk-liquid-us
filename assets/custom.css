@@ -27,6 +27,13 @@ body{
 html {
   scroll-behavior: none;
 }
+.header__icon.header__icon--cart, .header__icon.header__icon--account {
+  margin-right: 0;
+}
+
+.header__icons {
+  gap: 46px;
+}
 /* [id] {
   scroll-margin-top: 35px;
 } */
@@ -437,9 +444,9 @@ header-menu {
     box-shadow: none;
   }
 }
-.header__icon--cart{
+.header__icon--cart, .header__icon--account {
   text-decoration:none;
-  margin-right: 6.6rem;
+  /* margin-right: 6.6rem; */
 }
 .cart-count-bubble {
     position: static;
@@ -1287,6 +1294,9 @@ main:not(:has(.showroom-description-page)) .rich-text__blocks .hxxl {
   .header__icons .header__icon--cart{
     margin-right: -2.9rem;
   }
+  .header__icon--account {
+    display: none !important;
+  }
   .footer .footer__content-top {
     padding-bottom: 1.8em;
   }
@@ -1443,9 +1453,9 @@ main:not(:has(.showroom-description-page)) .rich-text__blocks .hxxl {
     }
 }
 @media screen and (max-width:1440px){
-.header__icon--cart {
+/* .header__icon--cart {
     margin-right: 12.6rem;
-}
+} */
 /* .footer .page-width {
     padding-left: 96px;
     padding-right: 96px;
@@ -1464,9 +1474,9 @@ main:not(:has(.showroom-description-page)) .rich-text__blocks .hxxl {
 }
 }
 @media screen and (max-width:1366px){
-  .header__icon--cart {
+  /* .header__icon--cart {
     margin-right: 1.6rem;
-  }
+  } */
   .footer__content-top .grid {
         column-gap: 20px;
     }
@@ -1491,6 +1501,9 @@ main:not(:has(.showroom-description-page)) .rich-text__blocks .hxxl {
     max-width: 100%;
     left:0;
 }  
+.header__icons {
+  gap: 30px;
+}
 }
 @media screen and (max-width:1100px){
   .footer .footer-block__heading.hide_title {
@@ -1499,7 +1512,7 @@ main:not(:has(.showroom-description-page)) .rich-text__blocks .hxxl {
 }
 }
 @media screen and (max-width:1025px){
-.header__icon--cart {
+.header__icons {
     margin-right: -0.4rem;
 }
 .footer-block.grid__item.footer-block--menu {
@@ -1534,7 +1547,7 @@ main:not(:has(.showroom-description-page)) .rich-text__blocks .hxxl {
     grid-area: unset;
   }
 
-  .header-wrapper .header__icon--cart .icon {
+  .header-wrapper .header__icons .icon {
     height: 3rem;
     width: 3rem;
   }
