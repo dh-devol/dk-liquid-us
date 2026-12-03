@@ -55,6 +55,7 @@
     },
     "article_related_posts_GUFpX3": {
       "type": "article-related-posts",
+      "disabled": true,
       "name": "Related blog posts",
       "settings": {
         "title": "You may also like",
