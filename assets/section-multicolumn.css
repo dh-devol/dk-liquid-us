@@ -311,8 +311,7 @@
 }
 
 .multicolumn-card:focus-within {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
+  outline: none;
 }
 
 @media screen and (min-width: 990px) {
