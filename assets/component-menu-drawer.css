@@ -449,6 +449,9 @@ menu-drawer > details[open] > summary::before {
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+.js .menu-drawer__submenu:has(details[open]) {
+  overflow-y: hidden;
+}
 .mega_menu--title{
   padding: 0 30px;
   margin-top:48px;
@@ -461,7 +464,10 @@ menu-drawer > details[open] > summary::before {
 }
 #menu-drawer .mega__image-menu ul{
   padding-top:0;
-  padding-bottom:30px;
+  padding-bottom:60px;
+}
+#menu-drawer .menu-drawer__navigation ul li ul li ul li ul{
+  padding-bottom: 6.5rem;
 }
 #menu-drawer .mega__image-menu .mega-menu_image{
   width: 100%;
@@ -499,4 +505,9 @@ menu-drawer > details[open] > summary::before {
 #menu-drawer .list-menu__item a{
   text-decoration:none;
   color:currentcolor;
+}
+@media (max-width:767px) {
+  .account__button {
+    padding: 0 30px!important;
+  }
 }
