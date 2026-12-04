@@ -216,8 +216,13 @@
                 {% if mobile_image != blank %}
                   <source
                     media="(max-width: 767px)"
-                    srcset="{{ mobile_image | image_url: width: 750 }}"
-                    sizes="100vw"
+                    srcset="
+                      {{ mobile_image | image_url: width: 375 }} 375w,
+                      {{ mobile_image | image_url: width: 550 }} 550w,
+                      {{ mobile_image | image_url: width: 750 }} 750w,
+                      {{ mobile_image | image_url: width: 900 }} 900w
+                    "
+                    sizes="75vw"s
                   >
                 {% endif %}
                 {%- if forloop.first -%}
@@ -228,7 +233,7 @@
                       loading: 'eager',
                       fetchpriority: 'high',
                       sizes: '100vw',
-                      widths: '375, 550, 750, 1100, 1500, 2000, 3000, 3840',
+                      widths: '375, 550, 750, 1100, 1500, 2000',
                       class: 'slideshow__image'
                   }}
                 {%- else -%}
@@ -238,7 +243,7 @@
                     | image_tag:
                       loading: 'lazy',
                       sizes: '100vw',
-                      widths: '375, 550, 750, 1100, 1500, 2000, 3000, 3840',
+                      widths: '375, 550, 750, 1100, 1500, 2000',
                       class: 'slideshow__image'
                   }}
                 {%- endif -%}
