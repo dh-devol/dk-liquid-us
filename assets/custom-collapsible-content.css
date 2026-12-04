@@ -7,6 +7,16 @@
     font-weight: 400;
     font-style: normal;
 }
+.staff-multicolumn .title_arrow-wrapper .media {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.staff-multicolumn .title_arrow-wrapper img.standard__image {
+  display: block;
+  opacity: 1;
+  visibility: visible;
+}
 .custom-collapsible-content .accordion {
     border-top: none;
 }
@@ -194,6 +204,11 @@
   line-height: 24px;
   width: stretch;
   padding: 0;
+}
+.page-our-staff .custom-collapsible-content button.title_arrow-wrapper {
+    flex-direction: column !important;
+    text-align: left;
+    align-items: start;
 }
 .product-specification .specification-title.accordion__title {
     font-size: 1.07em;
