@@ -157,7 +157,7 @@
                 assign widths = '450, 660, 900, 1320, 1800, 2136, 2400, 3600, 7680'
               else
                 assign sizes = '100vw'
-                assign widths = '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+                assign widths = '540, 720, 900, 1100, 1500, 1780, 2000, 2540'
               endif
               assign fetch_priority = 'auto'
               if section.index == 1 and forloop.first
@@ -180,7 +180,7 @@
             {%- endcapture -%}
             {%- capture mobile_image_tag -%}
               {{ mobile_image | image_url: width: 1500 | image_tag:
-                  height: mobile_height, sizes: '100vw', widths: '375, 550, 750, 950, 1100, 1500', loading: 'eager', fetchpriority: 'high', class: 'slideshow__image slideshow__image--mobile'
+                  height: mobile_height, sizes: '50vw', widths: '375, 550, 750, 950, 1100, 1500', loading: 'eager', fetchpriority: 'high', class: 'slideshow__image slideshow__image--mobile'
               }}
             {%- endcapture -%}
             <div class="slideshow__images">
