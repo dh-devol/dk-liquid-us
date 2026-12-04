@@ -154,10 +154,13 @@
                 </a>
               {% endif %}
 
-              <div class="large-up-hide accordion">
+              <button class="large-up-hide accordion">
                 <div
                   class="class-details"
                   id="Details-{{ section.id }}-{{ person.system.id }}"
+                  type="button" 
+                  aria-expanded="false" 
+                  aria-controls="accordion"
                 >
                   <div
                     class="class-summary"
@@ -200,7 +203,7 @@
                     </div>
                   </div>
                 </div>
-              </div>
+              </button>
             </div>
           </div>
 
