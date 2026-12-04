@@ -1489,7 +1489,7 @@ main:not(:has(.showroom-description-page)) .rich-text__blocks .hxxl {
 } */
 @media screen and (max-width:1200px){
   .header__menu-item {
-    padding: 14px 15px 15px;
+    padding: 14px 15px 13.5px 15px;
  }
   summary.list-menu__item {
     padding-right: 1.7rem;
