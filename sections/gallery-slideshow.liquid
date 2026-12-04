@@ -180,7 +180,7 @@
             {%- endcapture -%}
             {%- capture mobile_image_tag -%}
               {{ mobile_image | image_url: width: 1500 | image_tag:
-                  height: mobile_height, sizes: '50vw', widths: '375, 550, 750, 950, 1100, 1500', loading: 'eager', fetchpriority: 'high', class: 'slideshow__image slideshow__image--mobile'
+                  height: mobile_height, sizes: '75vw', widths: '375, 550, 750, 950, 1100, 1500', loading: 'eager', fetchpriority: 'high', class: 'slideshow__image slideshow__image--mobile'
               }}
             {%- endcapture -%}
             <div class="slideshow__images">
