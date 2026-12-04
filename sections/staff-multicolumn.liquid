@@ -109,7 +109,7 @@
                 <a
                   href="#StaffDetails-{{ section.id }}-{{ visible_staff_index | divided_by: columns_desktop }}"
                   class="multicolumn-card__image-wrapper text__hover hover__image-wrapper multicolumn-card__image-wrapper--{{ section.settings.image_width }}-width{% if section.settings.image_width != 'full' or spaced_image %} multicolumn-card-spacing{% endif %}"
-                  aria-label="{{ staff_name | escape }}"
+                  aria-label="Opens further information on {{ staff_name | escape }}"
                   data-name="{{ staff_name | escape }}"
                   data-role="{{ staff_role | escape }}"
                   data-degree="{{ staff_degree | escape }}"
