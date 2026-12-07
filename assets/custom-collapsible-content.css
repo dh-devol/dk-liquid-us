@@ -177,6 +177,13 @@
 .product-specification.custom-collapsible-content .main-accordion.accordion__content img {
     height: 100%;
 }
+.product-specification.custom-collapsible-content .main-accordion.accordion__content object {
+  display: block;
+  width: 534px;
+  max-width: 100%;
+  height: 100%;
+  aspect-ratio: 782.46 / 664.4;
+}
 .product-specification table:not([class]) {
   box-shadow: none;
 }
