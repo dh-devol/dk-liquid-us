@@ -2117,7 +2117,8 @@ main:not(:has(.showroom-description-page)) .rich-text__blocks .hxxl {
     margin: 0;
     line-height: 10px;
   }*/
-  .product-specification.custom-collapsible-content .main-accordion.accordion__content.rte > img {
+  .product-specification.custom-collapsible-content .main-accordion.accordion__content.rte > img,
+  .product-specification.custom-collapsible-content .main-accordion.accordion__content.rte .child-accordion-wrapper {
       max-width: 50%;
   }
   .footer{

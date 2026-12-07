@@ -40,12 +40,27 @@
                     class="main-accordion accordion__content rte"
                   >
                     {% if product.metafields.custom.product_specification_image != blank %}
-                      <img
-                        src="{{ product.metafields.custom.product_specification_image | image_url: width: 800 }}"
-                        width="534"
-                        height="auto"
-                        alt="Product extra image"
-                      >
+                      {% assign spec_image = product.metafields.custom.product_specification_image %}
+                      {% assign spec_alt = spec_image.value.alt %}
+                      {% if spec_alt == blank %}
+                        {% assign spec_alt = product.title | append: ' specification line drawing' %}
+                      {% endif %}
+
+                      {% if spec_image.value contains ".svg" %}
+                        <object
+                          data="{{ spec_image | file_url }}"
+                          type="image/svg+xml"
+                          role="img"
+                          aria-label="{{ spec_alt | escape }}"
+                        >{{ spec_alt | escape }}</object>
+                      {% else %}
+                        <img
+                          src="{{ spec_image | image_url: width: 800 }}"
+                          width="534"
+                          height="auto"
+                          alt="{{ spec_alt | escape }}"
+                        >
+                      {% endif %}
                     {% endif %}
                     <div class="child-accordion-wrapper">
                       {% assign first_child_shown = false %}
