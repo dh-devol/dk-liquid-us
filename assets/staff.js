@@ -1,32 +1,82 @@
-if (!window.devolStaffClickHandlerAdded) {
-  window.devolStaffClickHandlerAdded = true;
+if (!window.devolStaffGridHandlerAdded) {
+  window.devolStaffGridHandlerAdded = true;
 
-  const desktop = window.matchMedia("(min-width: 990px)");
-  let panelCount = 0;
+  const desktop = window.matchMedia("(min-width: 992px)");
+  const cardSelector =
+    ".staff-multicolumn .staff-row .multicolumn-list__item";
 
-  function closeStaffDetails() {
-    document
-      .querySelectorAll(".staff-multicolumn .staff-row-details")
-      .forEach((panel) => {
-        panel.hidden = true;
-        panel.replaceChildren();
-        delete panel.dataset.activeCard;
-      });
+  function getParts(card) {
+    return {
+      button: card.querySelector("button.title_arrow-wrapper"),
+      summary: card.querySelector(".class-summary"),
+      wrapper: card.querySelector(".accordion__content-wrapper"),
+      content: card.querySelector(".accordion__content")
+    };
+  }
 
-    document
-      .querySelectorAll(
-        ".staff-multicolumn button[data-staff-original-controls]"
-      )
-      .forEach((button) => {
-        button.setAttribute(
-          "aria-controls",
-          button.dataset.staffOriginalControls
-        );
-        button.setAttribute("aria-expanded", "false");
-        button.classList.remove("active");
+  function prepareBiography(card, content) {
+    if (content.querySelector(":scope > .staff-grid-biography")) {
+      return;
+    }
 
-        delete button.dataset.staffOriginalControls;
-      });
+    const biography = document.createElement("div");
+    biography.className = "staff-grid-biography";
+
+    while (content.firstChild) {
+      biography.appendChild(content.firstChild);
+    }
+
+    const original = card.querySelector("img.standard__image");
+
+    if (original) {
+      const portrait = original.cloneNode(true);
+
+      portrait.removeAttribute("id");
+      portrait.removeAttribute("style");
+      portrait.removeAttribute("width");
+      portrait.removeAttribute("height");
+      portrait.className = "staff-grid-portrait";
+
+      portrait.alt = original.alt;
+      portrait.loading = "lazy";
+      portrait.sizes = "280px";
+
+      content.appendChild(portrait);
+    }
+
+    content.appendChild(biography);
+  }
+
+  function setState(card, open) {
+    const { button, summary, wrapper, content } = getParts(card);
+    if (!button || !summary || !wrapper || !content) return;
+
+    button.setAttribute("aria-expanded", String(open));
+    button.classList.toggle("active", open);
+    summary.classList.toggle("active", open);
+    summary.toggleAttribute("open", open);
+
+    wrapper.hidden = !open;
+    content.inert = !open;
+    content.style.removeProperty("max-height");
+  }
+
+  function initialise() {
+    document.querySelectorAll(cardSelector).forEach((card) => {
+      const { button, summary, wrapper, content } = getParts(card);
+      if (!button || !summary || !wrapper || !content) return;
+
+      prepareBiography(card, content);
+
+      button.setAttribute("aria-expanded", "false");
+      button.classList.remove("active");
+      summary.classList.remove("active");
+      summary.removeAttribute("open");
+      content.style.removeProperty("max-height");
+      content.inert = true;
+
+      wrapper.hidden = desktop.matches;
+    });
   }
 
   document.addEventListener("click", function (event) {
@@ -36,64 +86,49 @@ if (!window.devolStaffClickHandlerAdded) {
     const button = event.target.closest(
       ".staff-multicolumn .staff-row button.title_arrow-wrapper"
     );
+
     if (!button) return;
 
     const card = button.closest(".multicolumn-list__item");
-    const row = card?.closest(".staff-row");
-    const source = card?.querySelector(".accordion__content");
+    const { wrapper, content } = getParts(card);
+    if (!wrapper || !content) return;
 
-    if (!row || !source) return;
-
-    // Prevent the general accordion handler running on desktop.
     event.preventDefault();
     event.stopImmediatePropagation();
 
-    let panel = row.querySelector(":scope > .staff-row-details");
+    const shouldOpen =
+      button.getAttribute("aria-expanded") !== "true";
 
-    const wasOpen =
-      panel &&
-      !panel.hidden &&
-      panel.dataset.activeCard === card.id;
-
-    closeStaffDetails();
-
-    if (wasOpen) return;
-
-    if (!panel) {
-      panel = document.createElement("div");
-      panel.id = `StaffRowDetails-${++panelCount}`;
-      panel.className = "staff-row-details rte";
-      panel.setAttribute("role", "region");
-      panel.hidden = true;
-      row.appendChild(panel);
-    }
-
-    button.dataset.staffOriginalControls =
-      button.getAttribute("aria-controls") || source.id;
-
-    button.setAttribute("aria-controls", panel.id);
-    button.setAttribute("aria-expanded", "true");
-    button.classList.add("active");
-
-    // Use the biography already rendered by Liquid.
-    panel.innerHTML = source.innerHTML;
-
-    // Avoid duplicating IDs from the original biography.
-    panel.querySelectorAll("[id]").forEach((element) => {
-      element.removeAttribute("id");
+    document.querySelectorAll(cardSelector).forEach((item) => {
+      setState(item, false);
     });
 
-    const summary = button.closest(".class-summary");
+    if (!shouldOpen) return;
 
-    if (summary?.id) {
-      panel.setAttribute("aria-labelledby", summary.id);
-    } else {
-      panel.removeAttribute("aria-labelledby");
-    }
+    prepareBiography(card, content);
+    setState(card, true);
 
-    panel.dataset.activeCard = card.id;
-    panel.hidden = false;
+    requestAnimationFrame(() => {
+      if (!desktop.matches || wrapper.hidden) return;
+
+      const top =
+        wrapper.getBoundingClientRect().top + window.scrollY - 100;
+
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches ? "auto" : "smooth"
+      });
+    });
   }, true);
 
-  desktop.addEventListener("change", closeStaffDetails);
+  desktop.addEventListener("change", initialise);
+  document.addEventListener("shopify:section:load", initialise);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialise);
+  } else {
+    initialise();
+  }
 }

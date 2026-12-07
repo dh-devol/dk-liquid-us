@@ -108,7 +108,10 @@
           {% endcapture %}
 
           {% if modulo_result == 0 %}
-            <div class="staff-row {% if visible_staff_index == 0 %}first{% else %}last{% endif %} grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop">
+            <div
+              class="staff-row {% if visible_staff_index == 0 %}first{% else %}last{% endif %} grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop"
+              style="--staff-columns: {{ columns_desktop }};"
+            >          
           {% endif %}
 
           <div
@@ -128,11 +131,13 @@
                     <button class="title_arrow-wrapper"
                       type="button"     
                       aria-expanded="false" 
-                      aria-controls="accordion"
+                      id="StaffButton-{{ section.id }}-{{ person.system.id }}"
+                      aria-controls="CollapsibleAccordion-{{ section.id }}-{{ person.system.id }}"
+                      aria-label="{{ staff_name | escape }}"
                     >
                       {% if staff_image != blank %}
                           <div
-                            class="media media--transparent media--{{ section.settings.image_ratio }}",  
+                            class="media media--transparent media--{{ section.settings.image_ratio }} text__hover"  
                             {% if section.settings.image_ratio == 'adapt' %}
                               style="padding-bottom: {{ 1.0 | divided_by: highest_ratio | times: 100 }}%;"
                             {% endif %}
@@ -151,13 +156,13 @@
                             <div class="multicolumn-card__image hover__image custom__text--on-hover">
                               <div class="inner__hover-shadow">
                                 {% if staff_name != blank %}
-                                  <h3 class="hxl staff_hover-title">
+                                  <h3 class="hxl staff_hover-title" aria-hidden="true">
                                     {{ staff_name | escape }}
                                   </h3>
                                 {% endif %}
 
                                 {% if staff_role != blank %}
-                                  <span class="staff_hover-role">
+                                  <span class="staff_hover-role" aria-hidden="true">
                                     {{ staff_role | escape }}
                                   </span>
                                 {% endif %}
@@ -166,20 +171,20 @@
                           </div>
                       {% endif %}
 
-                      <div class= "large-up-hide">
+                        <div class= "large-up-hide">
+                          <div class="arrow">
+                            <h3 class="accordion__title inline-richtext hxl">
+                              {{ staff_name | escape }}
+                            </h3>
+                            <span class="dropdown-arrow"></span>
+                          </div>
                         <div>
-                      <h3 class="accordion__title inline-richtext hxl">
-                        {{ staff_name | escape }}
-                      </h3>
-                      <span class="dropdown-arrow"></span>
-                    </div>
-                    <div>
-                      {% if staff_role != blank %}
-                      <span class="accordion_sub_heading gill-sans-nova">
-                        {{ staff_role | escape }}
-                      </span>
-                    {% endif %}
-                  </div>
+                          {% if staff_role != blank %}
+                            <p class="accordion_sub_heading">
+                              {{ staff_role | escape }}
+                            </p>
+                          {% endif %}
+                        </div>
                       </div>
                     </button>
                   </div>
@@ -197,9 +202,9 @@
                         </h3>
                         <br>
                         {% if staff_role != blank %}
-                          <span class="accordion_sub_heading gill-sans-nova">
+                          <p class="accordion_sub_heading">
                             {{ staff_role | escape }}
-                          </span>
+                          </p>
                         {% endif %}
                       </div>
 
@@ -210,10 +215,10 @@
                       {{ staff_description }}
 
                       {% if staff_url != blank %}
-                        <div class="link-wrapper">
-                          
+                        <div class="staff-url__wrapper">
+                          <a class="staff-url" href="{{ staff_url | escape }}">
                             {{ staff_url_title | default: staff_name | escape }}
-                         
+                          </a>
                         </div>
                       {% endif %}
                     </div>

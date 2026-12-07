@@ -66,7 +66,10 @@ body:not(.home-page):not(.kitchen):not(.page-our-brochure-book) .title-wrapper-w
 .custom-multicolumn .multicolumn-card__info>.sub-text {
     margin-top: 1.6px;
 }
-
+.page-our-staff .custom-multicolumn .multicolumn-list__item:only-child {
+    max-width:calc(25% - var(--grid-desktop-horizontal-spacing) * 3 / 4);
+    margin-left: 0;
+}
 .custom-multicolumn .multicolumn-card__info .rte{
   max-width:95%;
   margin-top:12.8px
@@ -179,7 +182,7 @@ body:not(.home-page):not(.kitchen):not(.page-our-brochure-book) .title-wrapper-w
   width:100%;
   max-width:100%;
 }
-.staff-name{
+.page-our-staff .multicolumn-list h3 {
   font-weight: 500;
   margin-top:0;
   margin-bottom:11.5px;
@@ -190,12 +193,12 @@ body:not(.home-page):not(.kitchen):not(.page-our-brochure-book) .title-wrapper-w
   font-style: italic;
   margin-top:1.6px;
 }
-.staff-description{
+.page-our-staff .metafield-rich_text_field{
   margin-top:32px;
   column-count: 2;
   column-gap: 48px;
 }
-.staff-description p + p, .staff-description p + ul{
+.page-our-staff .metafield-rich_text_field p + p, .page-our-staff .metafield-rich_text_field p + ul{
   margin-top:16px;
 }
 .staff-url__wrapper{
@@ -203,7 +206,8 @@ body:not(.home-page):not(.kitchen):not(.page-our-brochure-book) .title-wrapper-w
 }
 .staff-url{
     margin-top: 30px;
-    color: #898989;
+    color: #898989 !important;
+    text-decoration: underline !important;
 }
 .contact__section.custom-multicolumn .multicolumn__title{
   margin-bottom:59px;
@@ -351,6 +355,9 @@ body:not(.home-page):not(.kitchen):not(.page-our-brochure-book) .title-wrapper-w
   #switches-menu .multicolumn-card__info .link {
     margin-top: 0;
   }
+  .page-our-staff .metafield-rich_text_field{
+  column-count: 1;
+}
 }
 /* US switches css end */
 
@@ -581,9 +588,9 @@ margin-bottom:0px !important
   .custom-collapsible-content.staff-multicolumn .multicolumn-card__image-wrapper{
         pointer-events: none;
   }
-  .custom-collapsible-content.staff-multicolumn .title_arrow-wrapper {
-    margin-top: 0px;
-    margin-bottom: 0px;
+  .page-our-staff .custom-collapsible-content .arrow {
+    margin-top: 0px !important;
+    margin-bottom: 0px !important;
 }
   .custom-collapsible-content.staff-multicolumn span.accordion_sub_heading {
     font-family: "EB Garamond", serif;
@@ -790,7 +797,7 @@ margin-bottom:0px !important
 }
 
 .staff-row .multicolumn-list__item {
-    margin-bottom: 29px;
+  margin-bottom: 0;
 }
 
 .multicolumn-list.grid {
