@@ -6,6 +6,7 @@
 {{ 'collapsible-content.css' | asset_url | stylesheet_tag }}
 {{ 'custom-collapsible-content.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'product-specification.js' | asset_url }}" defer></script>
+<script src="{{ 'staff.js' | asset_url }}" defer></script>
 
 {%- style -%}
   .section-{{ section.id }}-padding {
@@ -221,7 +222,18 @@
               </div>
             </div>
           </div>
+
+          {% assign visible_staff_index = visible_staff_index | plus: 1 %}
+          {% assign row_remainder = visible_staff_index | modulo: columns_desktop %}
+
+          {% if row_remainder == 0 %}
+            </div>
+          {% endif %}
         {% endfor %}
+        
+        {% if visible_staff_index > 0 and row_remainder != 0 %}
+          </div>
+        {% endif %}
       </div>
     </div>
   </div>

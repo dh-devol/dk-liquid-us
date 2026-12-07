@@ -209,6 +209,10 @@
     flex-direction: column !important;
     text-align: left;
     align-items: start;
+    margin:0;
+}
+.page-our-staff .accordion {
+    border-bottom: none;
 }
 .product-specification .specification-title.accordion__title {
     font-size: 1.07em;
@@ -333,6 +337,29 @@
         font-family: inherit;
         color: #595959;
         font-weight: 600;
+}
+
+@media screen and (min-width: 990px) {
+  .page-our-staff .staff-multicolumn .staff-row {
+    flex-wrap: wrap;
+  }
+
+  .staff-multicolumn .staff-row > .staff-row-details {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 0 29px;
+    text-align: left;
+  }
+
+  .staff-multicolumn .staff-row-details[hidden] {
+    display: none;
+  }
+
+  .staff-multicolumn .staff-row-details .staff-degree {
+    margin-bottom: 29px;
+  }
 }
 
 @media screen and (max-width:767px) {
