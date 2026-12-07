@@ -563,6 +563,14 @@
       "order_status": {
         "canceled_label": "Cancelled"
       }
+    },
+    "payment_methods": {
+      "card_fields": {
+        "card_number_placeholder": " ",
+        "name_on_card_placeholder": " ",
+        "card_expiry_placeholder": " ",
+        "card_verification_value_placeholder": " "
+      }
     }
   }
 }
