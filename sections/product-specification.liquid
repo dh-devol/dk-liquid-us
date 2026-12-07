@@ -41,19 +41,24 @@
                   >
                     {% if product.metafields.custom.product_specification_image != blank %}
                       {% assign spec_image = product.metafields.custom.product_specification_image %}
-                      {% if spec_image.value contains ".svg"%}
-                        <object 
-                          data="{{ spec_image | file_url }}" 
-                          type="image/svg+xml" 
+                      {% assign spec_alt = spec_image.value.alt %}
+                      {% if spec_alt == blank %}
+                        {% assign spec_alt = product.title | append: ' specification line drawing' %}
+                      {% endif %}
+
+                      {% if spec_image.value contains ".svg" %}
+                        <object
+                          data="{{ spec_image | file_url }}"
+                          type="image/svg+xml"
                           role="img"
-                          aria-label="{{ spec_image.value.alt | default: product.title }}"
-                        >{{ spec_image.value.alt | default: product.title }}</object>
+                          aria-label="{{ spec_alt | escape }}"
+                        >{{ spec_alt | escape }}</object>
                       {% else %}
                         <img
                           src="{{ spec_image | image_url: width: 800 }}"
                           width="534"
                           height="auto"
-                          alt="{{ spec_image.value.alt | default: product.title }}"
+                          alt="{{ spec_alt | escape }}"
                         >
                       {% endif %}
                     {% endif %}
