@@ -568,6 +568,13 @@
     "orders": {
       "order_status": {
         "canceled_label": "Cancelled"
+      },
+      "order_list": {
+        "payment_status": {
+          "list_view": {
+            "due_without_date": "Duee"
+          }
+        }
       }
     }
   }
