@@ -572,8 +572,7 @@
       "order_list": {
         "payment_status": {
           "list_view": {
-            "due_without_date": "Due",
-            "overdue": "Payment outstanding"
+            "due_without_date": "Due"
           }
         }
       }
