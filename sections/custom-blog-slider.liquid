@@ -52,37 +52,28 @@
               {%- for article in sorted_articles -%}
                 {%- assign index0 = forloop.index0 -%}
                 {%- assign mod = index0 | modulo: 5 -%}
-
-
                 <div class="swiper-slide slide__content">
                   {%- if article.title != blank -%}
                     <h4 class="h1 w-five">
                       <a
                         href="{{ article.url }}"
                         {% if section.settings.redirect_to_new_page %}target="_blank"{% endif %}
+                        class="slide__link"
                       >
                         {{ article.title | split: ' - ' | first }}
                       </a>
                     </h4>
                   {%- endif -%}
-
                   {%- if article.metafields.custom.thumbnail.value != blank -%}
-                    <a
-                      href="{{ article.url }}"
-                      class="card__image-wrapper"
-                      {% if section.settings.redirect_to_new_page %}target="_blank"{% endif %}
+                    <img
+                      src="{{ article.metafields.custom.thumbnail.value | image_url: width: 200 }}"
+                      class="card__image"
+                      alt="{{ article.metafields.custom.thumbnail.value.alt | default: article.title }}"
+                      loading="lazy"
+                      width="175"
+                      height="233"
                     >
-                      <img
-                        src="{{ article.metafields.custom.thumbnail.value | image_url: width: 200 }}"
-                        class="card__image"
-                        alt="{{ article.metafields.custom.thumbnail.value.alt | default: article.title }}"
-                        loading="lazy"
-                        width="175"
-                        height="233"
-                      >
-                    </a>
                   {%- endif -%}
-
                   {%- assign press_date = article.metafields.custom['press_coverage_publish_date'] -%}
                   {%- if press_date != blank -%}
                     <div class="card__text w-five">

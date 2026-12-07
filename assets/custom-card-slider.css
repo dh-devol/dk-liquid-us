@@ -36,7 +36,8 @@
     gap: 24px;
     margin-right: 1px;
 }
-.card__slider-gallery .card__image-wrapper{
+.card__slider-gallery .card__image-wrapper,
+.card__slider-gallery img {
   display:flex;
 }
 .card__slider-gallery .card__image{
@@ -85,6 +86,15 @@
 #shopify-section-template--25460481589582__custom_card_slider_R9Farq .card__slider-gallery .card_swiper__slider-wrapper .swiper-button-prev,
 #shopify-section-template--25460481589582__custom_card_slider_ighPbX .card__slider-gallery .card_swiper__slider-wrapper .swiper-button-prev{
   left:-50px;
+}
+.slide__link:after{
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
 }
 
 @media screen and (max-width:991px){

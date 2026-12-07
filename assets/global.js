@@ -1817,6 +1817,77 @@ document.addEventListener("DOMContentLoaded", async function () {
     childList: true,
     subtree: true
   });
+
+  (function () {
+    const HOST = 'shopify-forms-embed#app-embed';
+
+    function force(root, sel, attr, val) {
+      const el = root.querySelector(sel);
+      if (el && el.getAttribute(attr) !== val) el.setAttribute(attr, val);
+    }
+
+    function ifMissing(root, sel, attr, val) {
+      const el = root.querySelector(sel);
+      if (el && !el.hasAttribute(attr)) el.setAttribute(attr, val);
+    }
+
+    function patch(root) {
+      const form = root.querySelector('form[data-testid="form"]');
+      if (!form) return;
+
+      force(form, '[id="first_name"]', 'autocomplete', 'given-name');
+      force(form, '[id="last_name"]', 'autocomplete', 'family-name');
+      force(form, '[id="email"]', 'autocomplete', 'email');
+      ifMissing(form, '[id="custom#message"]', 'aria-invalid', 'false');
+      ifMissing(form, 'button[role="combobox"]', 'aria-invalid', 'false');
+
+      const pageTitle = document.querySelector("h1");
+      var title = "";
+      if (!form.getAttribute('aria-label')) {
+        if (pageTitle.innerText === "Online Accessory Sales") {
+          title = "Contact Enquiry Form";
+        }
+        form.setAttribute('aria-label', title);
+      }
+
+      const combo = form.querySelector('button[role="combobox"]');
+      const list = form.querySelector('[id="custom#country_-selector-dropdown"]');
+      if (combo) {
+        if (list) {
+          if (combo.getAttribute('aria-controls') !== list.id) combo.setAttribute('aria-controls', list.id);
+        } else if (combo.hasAttribute('aria-controls')) {
+          combo.removeAttribute('aria-controls');
+        }
+      }
+
+      form.querySelectorAll('label[for]').forEach((label) => {
+        const input = form.querySelector(`[id="${label.htmlFor}"]`);
+        if (
+          input &&
+          input.parentNode === label.parentNode &&
+          input.previousElementSibling !== label
+        ) {
+          input.parentNode.insertBefore(label, input);
+        }
+      });
+
+      form.querySelectorAll('input[aria-labelledby], textarea[aria-labelledby]').forEach((el) => el.removeAttribute('aria-labelledby'));
+    }
+
+    function init() {
+      const host = document.querySelector(HOST);
+      if (!host || !host.shadowRoot) return false;
+      const root = host.shadowRoot;
+      patch(root);
+      new MutationObserver(() => patch(root)).observe(root, { childList: true, subtree: true });
+      return true;
+    }
+
+    if (!init()) {
+      const bootstrap = new MutationObserver(() => { if (init()) bootstrap.disconnect(); });
+      bootstrap.observe(document.body, { childList: true, subtree: true });
+    }
+  })();
 });
 
 class AccountIcon extends HTMLElement {
