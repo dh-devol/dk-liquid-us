@@ -569,17 +569,6 @@
       "order_status": {
         "canceled_label": "Cancelled"
       }
-    },
-    "B2B": {
-      "draft_order_details": {
-        "payment_status": {
-          "pending": {
-            "banner_overdue": {
-              "one": "Your payment is overdue"
-            }
-          }
-        }
-      }
     }
   }
 }
