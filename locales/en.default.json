@@ -572,7 +572,7 @@
       "order_list": {
         "payment_status": {
           "list_view": {
-            "due_without_date": "Duee"
+            "due_without_date": "Due"
           }
         }
       }
