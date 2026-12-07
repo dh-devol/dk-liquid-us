@@ -30,6 +30,16 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+  @media screen and (min-width: 750px) {
+    .large-up-hide {
+      display: none !important;
+    }
+  }
+  @media (max-width: 989px) {
+    [id] {
+      scroll-margin-top: 20px;
+    }
+  }
 {%- endstyle -%}
 {%- assign staff_entries = page.metafields.custom.staff.value -%}
 {%- paginate page.metafields.custom.staff.value by 250 -%}
@@ -196,7 +206,7 @@
                       role="region"
                       aria-labelledby="Summary-{{ section.id }}-{{ person.system.id }}"
                     >
-                      <div class="small-hide medium-hide">
+                      <div class="small-hide">
                         <h3 class="accordion__title inline-richtext hxl">
                           {{ staff_name | escape }}
                         </h3>

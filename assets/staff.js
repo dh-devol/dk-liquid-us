@@ -1,7 +1,10 @@
 if (!window.devolStaffGridHandlerAdded) {
   window.devolStaffGridHandlerAdded = true;
 
-  const desktop = window.matchMedia("(min-width: 992px)");
+  const desktop = window.matchMedia("(min-width: 750px)");
+  const desktopColumns = window.matchMedia("(min-width: 990px)");
+
+  
   const cardSelector =
     ".staff-multicolumn .staff-row .multicolumn-list__item";
 
@@ -60,8 +63,70 @@ if (!window.devolStaffGridHandlerAdded) {
     content.inert = !open;
     content.style.removeProperty("max-height");
   }
+  function regroupStaff() {
+    document
+      .querySelectorAll(".staff-multicolumn .multicolumn-list")
+      .forEach((list) => {
+        const rows = Array.from(list.children).filter((element) =>
+          element.classList.contains("staff-row")
+        );
+
+        if (!rows.length) return;
+
+        // Remember the desktop editor setting before rebuilding rows.
+        if (!list.dataset.staffDesktopColumns) {
+          const originalColumns = parseInt(
+            rows[0].style.getPropertyValue("--staff-columns"),
+            10
+          );
+
+          if (!Number.isInteger(originalColumns) || originalColumns < 1) {
+            return;
+          }
+
+          list.dataset.staffDesktopColumns = String(originalColumns);
+        }
+
+        const originalColumns = Number(list.dataset.staffDesktopColumns);
+
+        const columns =
+          desktop.matches && !desktopColumns.matches
+            ? 2
+            : originalColumns;
+
+        const cards = rows.flatMap((row) =>
+          Array.from(row.children).filter((element) =>
+            element.classList.contains("multicolumn-list__item")
+          )
+        );
+
+        if (!cards.length) return;
+
+        const fragment = document.createDocumentFragment();
+
+        for (let index = 0; index < cards.length; index += columns) {
+          const row = rows[0].cloneNode(false);
+
+          row.removeAttribute("id");
+          row.classList.remove("first", "last");
+          row.classList.add(index === 0 ? "first" : "last");
+          row.style.setProperty("--staff-columns", String(columns));
+
+          cards.slice(index, index + columns).forEach((card) => {
+            row.appendChild(card);
+          });
+
+          fragment.appendChild(row);
+        }
+
+        rows[0].before(fragment);
+        rows.forEach((row) => row.remove());
+      });
+  }
 
   function initialise() {
+    regroupStaff();
+
     document.querySelectorAll(cardSelector).forEach((card) => {
       const { button, summary, wrapper, content } = getParts(card);
       if (!button || !summary || !wrapper || !content) return;
@@ -79,6 +144,8 @@ if (!window.devolStaffGridHandlerAdded) {
     });
   }
 
+  desktop.addEventListener("change", initialise);
+  desktopColumns.addEventListener("change", initialise);
   document.addEventListener("click", function (event) {
     if (!desktop.matches) return;
     if (!(event.target instanceof Element)) return;
@@ -112,7 +179,7 @@ if (!window.devolStaffGridHandlerAdded) {
       if (!desktop.matches || wrapper.hidden) return;
 
       const top =
-        wrapper.getBoundingClientRect().top + window.scrollY - 100;
+        wrapper.getBoundingClientRect().top + window.scrollY - 150;
 
       window.scrollTo({
         top: Math.max(0, top),

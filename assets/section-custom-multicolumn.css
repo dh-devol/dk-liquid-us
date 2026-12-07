@@ -355,9 +355,6 @@ body:not(.home-page):not(.kitchen):not(.page-our-brochure-book) .title-wrapper-w
   #switches-menu .multicolumn-card__info .link {
     margin-top: 0;
   }
-  .page-our-staff .metafield-rich_text_field{
-  column-count: 1;
-}
 }
 /* US switches css end */
 
@@ -750,7 +747,15 @@ margin-bottom:0px !important
 }
 /* Responsive design : End */
 
-
+@media (max-width:750px) {
+  .page-our-staff .custom-multicolumn .multicolumn-list .grid__item{
+    width:100% !important;
+    max-width: 100% !important;
+  }
+  .page-our-staff .metafield-rich_text_field{
+    column-count: 1;
+  }
+}
 
 /* Custom css */
 

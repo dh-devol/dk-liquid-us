@@ -347,7 +347,7 @@
         font-weight: 600;
 }
 
-@media screen and (min-width: 990px) {
+@media screen and (min-width: 750px) {
     .page-our-staff .accordion {
         border-bottom: none;
     }
@@ -470,17 +470,13 @@
     border-bottom: solid 1px #e5e5e5;
 }
 
-@media screen and (min-width: 990px) {
+@media screen and (min-width: 750px) {
   .page-our-staff .staff-multicolumn .staff-row {
     display: grid;
     grid-template-columns:
       repeat(var(--staff-columns, 4), minmax(0, 1fr));
     column-gap: var(--grid-desktop-horizontal-spacing, 29px);
     row-gap: 0;
-  }
-  .page-our-staff .accordion__content-wrapper {
-    margin-bottom:64px !important;
-    margin-top:48px !important;
   }
   .staff-multicolumn .staff-row > .multicolumn-list__item,
   .staff-multicolumn .staff-row > .multicolumn-list__item
@@ -489,33 +485,28 @@
   .staff-multicolumn .staff-row .accordion > .class-details {
     display: contents;
   }
-
   .staff-multicolumn .staff-row .class-details > .class-summary {
     grid-row: 1;
     min-width: 0;
     margin-bottom: 29px;
   }
-
   .staff-multicolumn .staff-row .class-summary
     > button.title_arrow-wrapper {
     width: 100%;
     max-width: 100%;
   }
-
   .staff-multicolumn .staff-row .class-details
     > .accordion__content-wrapper {
     grid-column: 1 / -1;
     grid-row: 2;
     min-width: 0;
-    margin-bottom: 64px;
-    margin-top: 48px;
+    margin-bottom: 48px;
+    margin-top: 0;
   }
-
   .staff-multicolumn .staff-row
     .accordion__content-wrapper[hidden] {
     display: none !important;
   }
-
   .staff-multicolumn .staff-row
     .accordion__content-wrapper > .accordion__content {
     display: flex;
@@ -526,33 +517,33 @@
     overflow: visible;
     padding: 0;
   }
-
   .staff-multicolumn .staff-grid-portrait {
     display: block;
     flex: 0 0 auto;
-    width: 28%;
-    max-width: 280px;
+    width: 280px;
     height: auto;
     position: static;
     object-fit: contain;
   }
-
   .staff-multicolumn .staff-grid-biography {
     flex: 1;
     min-width: 0;
   }
-
   .staff-multicolumn button.title_arrow-wrapper:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 4px;
   }
-
   .staff-multicolumn button.title_arrow-wrapper:focus-visible
     .hover__image {
     opacity: 1;
   }
 }
-
+@media (min-width:990px) {
+    .page-our-staff .accordion__content-wrapper {
+        margin-bottom:64px !important;
+        margin-top:48px !important;
+    }
+}
 @media screen and (max-width: 989px) {
   .staff-multicolumn .staff-grid-portrait {
     display: none;
