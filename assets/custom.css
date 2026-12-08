@@ -2040,6 +2040,9 @@ main:not(:has(.showroom-description-page)) .rich-text__blocks .hxxl {
 .custom-collapsible-content .accordion .class-summary + .accordion__content-wrapper {
     margin: 1em 0 0;
 }
+.page-our-staff .custom-collapsible-content .accordion .class-summary + .accordion__content-wrapper {
+    margin: 0;
+}
 .kitchen .custom-collapsible-content .accordion .class-summary[open] + .accordion__content-wrapper {
     margin: 0;
 }

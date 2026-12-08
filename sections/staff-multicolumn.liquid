@@ -13,7 +13,6 @@
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
   }
-
   button {
     background: #ffffff;
     border:none;
@@ -22,7 +21,9 @@
     font-family: "EB Garamond";
     line-height:24px;
     font-size:16px;
-    /* width:100%; */
+  }
+  .accordion {
+    border: none !important;
   }
   @media screen and (min-width: 750px) {
     .section-{{ section.id }}-padding {
@@ -34,10 +35,13 @@
     .large-up-hide {
       display: none !important;
     }
+    .accordion__content-wrapper {
+      margin: 0 !important;
+    }
   }
-  @media (max-width: 989px) {
-    [id] {
-      scroll-margin-top: 20px;
+  @media screen and (min-width: 750px) and (max-width: 990px) {
+    .staff-multicolumn button.title_arrow-wrapper[aria-expanded="true"] .hover__image {
+      opacity: 1;
     }
   }
 {%- endstyle -%}

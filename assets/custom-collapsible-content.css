@@ -29,10 +29,19 @@
     transition: 0.3s;
     margin-top: 0.3em;
 }
-.custom-collapsible-content .title_arrow-wrapper, .page-our-staff .custom-collapsible-content .arrow {
+.custom-collapsible-content .title_arrow-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1.5em;
+    margin-top: 35px;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+.page-our-staff .custom-collapsible-content .arrow{
     display: flex;
     align-items: center;
     column-gap: 1.5em;
+    row-gap: 0;
     margin-top: 35px;
     margin-bottom: 12px;
     cursor: pointer;
@@ -42,7 +51,7 @@
 }
 .page-our-staff .custom-collapsible-content .arrow {
     width: 100%;
-    padding-top: 0.5em;
+    padding-top: 0.3em;
     margin-right: 1rem;
 }
 .page-our-staff .accordion {
@@ -168,6 +177,9 @@
   }
 }
 @media screen and (max-width:767px){
+.page-our-staff .custom-collapsible-content .title_arrow-wrapper {
+    gap: .5em;
+}
 .support_custom_collapsible .collapsible-content-wrapper-narrow {
     padding: 0 2rem;
 }

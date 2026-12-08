@@ -182,18 +182,25 @@ body:not(.home-page):not(.kitchen):not(.page-our-brochure-book) .title-wrapper-w
   width:100%;
   max-width:100%;
 }
-.page-our-staff .multicolumn-list h3 {
-  font-weight: 500;
-  margin-top:0;
-  margin-bottom:11.5px;
-  font-size: 1.2em;
+@media (min-width:750px) {
+  .page-our-staff .multicolumn-list h3 {
+    font-weight: 500;
+    margin-top:0;
+    margin-bottom:11.5px;
+    font-size: 1.2em;
+  }
 }
-.staff-degree{
+@media (min-width:750px) and (max-width:990px) {
+  .page-our-staff .metafield-rich_text_field {
+    margin-bottom:32px; 
+  }  
+}
+.staff-degree {
   font-weight: 300;
   font-style: italic;
   margin-top:1.6px;
 }
-.page-our-staff .metafield-rich_text_field{
+.page-our-staff .metafield-rich_text_field {
   margin-top:32px;
   column-count: 2;
   column-gap: 48px;
@@ -864,3 +871,19 @@ margin-bottom:0px !important
     margin-right: 0;
   }
 }
+
+  @media screen and (max-width:750px){
+    .subtitle__wrapper {
+      padding-top: 15px !important;
+    }
+    .page-title-description:not(.catalogues__page-wrapper .page-title-description) {
+      margin-bottom: 20px !important;
+    }
+    .custom-collapsible-content.staff-multicolumn .accordion {
+      margin-bottom: 35px;
+    }
+    .staff-multicolumn.custom-multicolumn .subtitle__wrapper .sub-heading {
+      margin-top:25px;
+      margin-bottom:15px;
+    }
+  }
