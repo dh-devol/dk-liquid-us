@@ -66,7 +66,10 @@ body:not(.home-page):not(.kitchen):not(.page-our-brochure-book) .title-wrapper-w
 .custom-multicolumn .multicolumn-card__info>.sub-text {
     margin-top: 1.6px;
 }
-
+.page-our-staff .custom-multicolumn .multicolumn-list__item:only-child {
+    max-width:calc(25% - var(--grid-desktop-horizontal-spacing) * 3 / 4);
+    margin-left: 0;
+}
 .custom-multicolumn .multicolumn-card__info .rte{
   max-width:95%;
   margin-top:12.8px
@@ -179,23 +182,30 @@ body:not(.home-page):not(.kitchen):not(.page-our-brochure-book) .title-wrapper-w
   width:100%;
   max-width:100%;
 }
-.staff-name{
-  font-weight: 500;
-  margin-top:0;
-  margin-bottom:11.5px;
-  font-size: 1.2em;
+@media (min-width:750px) {
+  .page-our-staff .multicolumn-list h3 {
+    font-weight: 500;
+    margin-top:0;
+    margin-bottom:11.5px;
+    font-size: 1.2em;
+  }
 }
-.staff-degree{
+@media (min-width:750px) and (max-width:990px) {
+  .page-our-staff .metafield-rich_text_field {
+    margin-bottom:32px; 
+  }  
+}
+.staff-degree {
   font-weight: 300;
   font-style: italic;
   margin-top:1.6px;
 }
-.staff-description{
+.page-our-staff .metafield-rich_text_field {
   margin-top:32px;
   column-count: 2;
   column-gap: 48px;
 }
-.staff-description p + p, .staff-description p + ul{
+.page-our-staff .metafield-rich_text_field p + p, .page-our-staff .metafield-rich_text_field p + ul{
   margin-top:16px;
 }
 .staff-url__wrapper{
@@ -203,7 +213,8 @@ body:not(.home-page):not(.kitchen):not(.page-our-brochure-book) .title-wrapper-w
 }
 .staff-url{
     margin-top: 30px;
-    color: #898989;
+    color: #898989 !important;
+    text-decoration: underline !important;
 }
 .contact__section.custom-multicolumn .multicolumn__title{
   margin-bottom:59px;
@@ -581,9 +592,9 @@ margin-bottom:0px !important
   .custom-collapsible-content.staff-multicolumn .multicolumn-card__image-wrapper{
         pointer-events: none;
   }
-  .custom-collapsible-content.staff-multicolumn .title_arrow-wrapper {
-    margin-top: 0px;
-    margin-bottom: 0px;
+  .page-our-staff .custom-collapsible-content .arrow {
+    margin-top: 0px !important;
+    margin-bottom: 0px !important;
 }
   .custom-collapsible-content.staff-multicolumn span.accordion_sub_heading {
     font-family: "EB Garamond", serif;
@@ -743,7 +754,15 @@ margin-bottom:0px !important
 }
 /* Responsive design : End */
 
-
+@media (max-width:750px) {
+  .page-our-staff .custom-multicolumn .multicolumn-list .grid__item{
+    width:100% !important;
+    max-width: 100% !important;
+  }
+  .page-our-staff .metafield-rich_text_field{
+    column-count: 1;
+  }
+}
 
 /* Custom css */
 
@@ -790,7 +809,7 @@ margin-bottom:0px !important
 }
 
 .staff-row .multicolumn-list__item {
-    margin-bottom: 29px;
+  margin-bottom: 0;
 }
 
 .multicolumn-list.grid {
@@ -852,3 +871,19 @@ margin-bottom:0px !important
     margin-right: 0;
   }
 }
+
+  @media screen and (max-width:750px){
+    .subtitle__wrapper {
+      padding-top: 15px !important;
+    }
+    .page-title-description:not(.catalogues__page-wrapper .page-title-description) {
+      margin-bottom: 20px !important;
+    }
+    .custom-collapsible-content.staff-multicolumn .accordion {
+      margin-bottom: 35px;
+    }
+    .staff-multicolumn.custom-multicolumn .subtitle__wrapper .sub-heading {
+      margin-top:25px;
+      margin-bottom:15px;
+    }
+  }

@@ -6,17 +6,42 @@
 {{ 'collapsible-content.css' | asset_url | stylesheet_tag }}
 {{ 'custom-collapsible-content.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'product-specification.js' | asset_url }}" defer></script>
+<script src="{{ 'staff.js' | asset_url }}" defer></script>
 
 {%- style -%}
   .section-{{ section.id }}-padding {
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
   }
-
+  button {
+    background: #ffffff;
+    border:none;
+    text-align: left;
+    color: #595959;
+    font-family: "EB Garamond";
+    line-height:24px;
+    font-size:16px;
+  }
+  .accordion {
+    border: none !important;
+  }
   @media screen and (min-width: 750px) {
     .section-{{ section.id }}-padding {
       padding-top: {{ section.settings.padding_top }}px;
       padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  @media screen and (min-width: 750px) {
+    .large-up-hide {
+      display: none !important;
+    }
+    .accordion__content-wrapper {
+      margin: 0 !important;
+    }
+  }
+  @media screen and (min-width: 750px) and (max-width: 990px) {
+    .staff-multicolumn button.title_arrow-wrapper[aria-expanded="true"] .hover__image {
+      opacity: 1;
     }
   }
 {%- endstyle -%}
@@ -97,7 +122,10 @@
           {% endcapture %}
 
           {% if modulo_result == 0 %}
-            <div class="staff-row {% if visible_staff_index == 0 %}first{% else %}last{% endif %} grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop">
+            <div
+              class="staff-row {% if visible_staff_index == 0 %}first{% else %}last{% endif %} grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--{{ section.settings.columns_desktop }}-col-desktop"
+              style="--staff-columns: {{ columns_desktop }};"
+            >          
           {% endif %}
 
           <div
@@ -105,56 +133,7 @@
             class="multicolumn-list__item grid__item{% if section.settings.column_alignment == 'center' %} center{% endif %}"
           >
             <div class="multicolumn-card content-container">
-              {% if staff_image != blank %}
-                <a
-                  href="#StaffDetails-{{ section.id }}-{{ visible_staff_index | divided_by: columns_desktop }}"
-                  class="multicolumn-card__image-wrapper text__hover hover__image-wrapper multicolumn-card__image-wrapper--{{ section.settings.image_width }}-width{% if section.settings.image_width != 'full' or spaced_image %} multicolumn-card-spacing{% endif %}"
-                  aria-label="{{ staff_name | escape }}"
-                  data-name="{{ staff_name | escape }}"
-                  data-role="{{ staff_role | escape }}"
-                  data-degree="{{ staff_degree | escape }}"
-                  data-description="{{ staff_description | strip | escape }}"
-                  data-image-src="{{ staff_image | image_url: width: 1600 | escape }}"
-                  data-image-alt="{{ staff_image.alt | default: staff_name | escape }}"
-                  data-url-path="{{ staff_url | escape }}"
-                  data-url-title="{{ staff_url_title | escape }}"
-                >
-                  <div
-                    class="media media--transparent media--{{ section.settings.image_ratio }}"
-                    {% if section.settings.image_ratio == 'adapt' and highest_ratio > 0 %}
-                      style="padding-bottom: {{ 1.0 | divided_by: highest_ratio | times: 100 }}%;"
-                    {% endif %}
-                  >
-                    {{
-                      staff_image
-                      | image_url: width: 3200
-                      | image_tag:
-                        widths: '375, 550, 750, 900, 1100, 1500, 2000, 3200',
-                        sizes: '(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw',
-                        class: 'multicolumn-card__image standard__image',
-                        loading: 'lazy'
-                    }}
-
-                    <div class="multicolumn-card__image hover__image custom__text--on-hover">
-                      <div class="inner__hover-shadow">
-                        {% if staff_name != blank %}
-                          <h3 class="hxl staff_hover-title">
-                            {{ staff_name | escape }}
-                          </h3>
-                        {% endif %}
-
-                        {% if staff_role != blank %}
-                          <span class="staff_hover-role">
-                            {{ staff_role | escape }}
-                          </span>
-                        {% endif %}
-                      </div>
-                    </div>
-                  </div>
-                </a>
-              {% endif %}
-
-              <div class="large-up-hide accordion">
+              <div class="accordion">
                 <div
                   class="class-details"
                   id="Details-{{ section.id }}-{{ person.system.id }}"
@@ -163,18 +142,65 @@
                     class="class-summary"
                     id="Summary-{{ section.id }}-{{ person.system.id }}"
                   >
-                    <div class="title_arrow-wrapper">
-                      <h3 class="accordion__title inline-richtext hxl">
-                        {{ staff_name | escape }}
-                      </h3>
-                      <span class="dropdown-arrow"></span>
-                    </div>
+                    <button class="title_arrow-wrapper"
+                      type="button"     
+                      aria-expanded="false" 
+                      id="StaffButton-{{ section.id }}-{{ person.system.id }}"
+                      aria-controls="CollapsibleAccordion-{{ section.id }}-{{ person.system.id }}"
+                      aria-label="{{ staff_name | escape }}"
+                    >
+                      {% if staff_image != blank %}
+                          <div
+                            class="media media--transparent media--{{ section.settings.image_ratio }} text__hover"  
+                            {% if section.settings.image_ratio == 'adapt' %}
+                              style="padding-bottom: {{ 1.0 | divided_by: highest_ratio | times: 100 }}%;"
+                            {% endif %}
+                          >
+                            {{
+                              staff_image
+                              | image_url: width: 3200
+                              | image_tag:
+                                widths: '375, 550, 750, 900, 1100, 1500, 2000, 3200',
+                                sizes: '(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw',
+                                class: 'multicolumn-card__image standard__image',
+                                loading: 'lazy',
+                                alt: staff_name | escape
+                            }}
 
-                    {% if staff_role != blank %}
-                      <span class="accordion_sub_heading gill-sans-nova">
-                        {{ staff_role | escape }}
-                      </span>
-                    {% endif %}
+                            <div class="multicolumn-card__image hover__image custom__text--on-hover">
+                              <div class="inner__hover-shadow">
+                                {% if staff_name != blank %}
+                                  <h3 class="hxl staff_hover-title" aria-hidden="true">
+                                    {{ staff_name | escape }}
+                                  </h3>
+                                {% endif %}
+
+                                {% if staff_role != blank %}
+                                  <span class="staff_hover-role" aria-hidden="true">
+                                    {{ staff_role | escape }}
+                                  </span>
+                                {% endif %}
+                              </div>
+                            </div>
+                          </div>
+                      {% endif %}
+
+                        <div class= "large-up-hide">
+                          <div class="arrow">
+                            <h3 class="accordion__title inline-richtext hxl">
+                              {{ staff_name | escape }}
+                            </h3>
+                            <span class="dropdown-arrow"></span>
+                          </div>
+                        <div>
+                          {% if staff_role != blank %}
+                            <p class="accordion_sub_heading">
+                              {{ staff_role | escape }}
+                            </p>
+                          {% endif %}
+                        </div>
+                      </div>
+                    </button>
                   </div>
 
                   <div class="accordion__content-wrapper">
@@ -184,6 +210,18 @@
                       role="region"
                       aria-labelledby="Summary-{{ section.id }}-{{ person.system.id }}"
                     >
+                      <div class="small-hide">
+                        <h3 class="accordion__title inline-richtext hxl">
+                          {{ staff_name | escape }}
+                        </h3>
+                        <br>
+                        {% if staff_role != blank %}
+                          <p class="accordion_sub_heading">
+                            {{ staff_role | escape }}
+                          </p>
+                        {% endif %}
+                      </div>
+
                       {% if staff_degree != blank %}
                         <p class="staff-degree">{{ staff_degree | escape }}</p>
                       {% endif %}
@@ -191,8 +229,8 @@
                       {{ staff_description }}
 
                       {% if staff_url != blank %}
-                        <div class="link-wrapper">
-                          <a href="{{ staff_url | escape }}">
+                        <div class="staff-url__wrapper">
+                          <a class="staff-url" href="{{ staff_url | escape }}">
                             {{ staff_url_title | default: staff_name | escape }}
                           </a>
                         </div>
@@ -207,34 +245,18 @@
           {% assign visible_staff_index = visible_staff_index | plus: 1 %}
           {% assign row_remainder = visible_staff_index | modulo: columns_desktop %}
 
-          {% if row_remainder == 0 or visible_staff_index == matching_staff_count %}
-            <div
-              class="staff-detail"
-              id="StaffDetails-{{ section.id }}-{{ visible_staff_index | minus: 1 | divided_by: columns_desktop }}"
-            >
-              <div class="staff__image-wrapper">
-                <img class="staff__image" alt="" hidden>
-              </div>
-
-              <div class="staff__detail-wrapper">
-                <h2 class="staff-name hxl"></h2>
-                <p class="staff-role"></p>
-                <span class="staff-degree"></span>
-                <div class="rte staff-description"></div>
-                <div class="staff-url__wrapper">
-                  <a class="staff-url" hidden></a>
-                </div>
-              </div>
-            </div>
+          {% if row_remainder == 0 %}
             </div>
           {% endif %}
         {% endfor %}
+        
+        {% if visible_staff_index > 0 and row_remainder != 0 %}
+          </div>
+        {% endif %}
       </div>
     </div>
   </div>
 {%- endpaginate -%}
-
-<script src="{{ 'staff.js' | asset_url }}" defer="defer"></script>
 
 {% schema %}
 {
