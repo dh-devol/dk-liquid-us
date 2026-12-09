@@ -293,13 +293,14 @@
           </div>
           {% render 'header-search', input_id: 'Search-In-Modal' %}
 
-          {%- if shop.customer_accounts_enabled -%}
+          {% comment %} {%- if shop.customer_accounts_enabled -%} {% endcomment %}
             <a
               href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
-              class="header__icon header__icon--account link focus-inset{% if section.settings.menu != blank %} small-hide{% endif %}"
+              class="header__icon header__icon--account"
               rel="nofollow"
             >
-              {%- if section.settings.enable_customer_avatar -%}
+            <span class="small-hide medium-hide">Account</span>
+              {% comment %} {%- if section.settings.enable_customer_avatar -%}
                 <account-icon>
                   {%- if customer and customer.has_avatar? -%}
                     {{ customer | avatar }}
@@ -318,9 +319,9 @@
                     echo 'customer.log_in' | t
                   endif
                 -%}
-              </span>
+              </span> {% endcomment %}
             </a>
-          {%- endif -%}
+          {% comment %} {%- endif -%} {% endcomment %}
 
           {%- for block in section.blocks -%}
             {%- case block.type -%}
