@@ -47,6 +47,9 @@
 
     {% render 'meta-tags' %}
     <meta name="pinterest-rich-pin" content="false" />
+    {% if request.path contains 'our-staff' %}
+      <meta name="pinterest" content="nopin" />
+    {% endif %}
 
     <link
       rel="stylesheet"
