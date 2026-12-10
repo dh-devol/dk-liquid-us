@@ -7,8 +7,15 @@
 .gallery-slideshow .slider-buttons .slider-counter{
   position: absolute;
   bottom: 40px;
-  left: 30px;
+  left: 40px;
   z-index: 4;
+  color:#ffffff;
+  font-size: 14px;
+  font-family: 'Gill Sans Nova';
+  border-radius:10px;
+}
+.slider-counter.slider-counter--counter.caption .slider-counter--current, .slider-counter.slider-counter--counter.caption .slider-counter--total, .slider-counter.slider-counter--counter.caption {
+  padding:0 4px !important;
 }
 .gallery-slideshow .slider-buttons .slider-button{
   position:absolute;
@@ -25,7 +32,7 @@
   left:5px;
 }
 .gallery-slideshow .slider-buttons .slider-button--next{
-  filter: drop-shadow(-1px 0px 40px #6a6a6a) drop-shadow(0px 0px 25px #656565) drop-shadow(0px 0px 10px #a9a9a9);
+  filter: drop-shadow(-1px 0px 40px #000000) drop-shadow(0px 0px 25px #000000) drop-shadow(0px 0px 410px #000000);
   right:5px;
 }
 .gallery-slideshow .slider-buttons .slider-button .icon {
@@ -231,7 +238,7 @@ slideshow-component.gallery-slideshow:not([data-gallery-ready="true"]) .slidesho
   appearance: none;
 }
 .banner-video-toggle{
-  filter: drop-shadow(-1px 0px 40px #6a6a6a) drop-shadow(0px 0px 25px #656565) drop-shadow(0px 0px 10px #a9a9a9);
+  filter: drop-shadow(-1px 0px 40px #000000) drop-shadow(0px 0px 25px #000000) drop-shadow(0px 0px 410px #000000);
 }
 .gallery-slideshow .banner-video-toggle:focus-visible {
   outline: 2px solid #fff;
@@ -311,7 +318,8 @@ slideshow-component.gallery-slideshow:not([data-gallery-ready="true"]) .slidesho
     padding-left: 0;
   }
   .gallery-slideshow .slider-buttons .slider-counter{
-    right: 25px !important;
+    right: 15px !important;
+    bottom: 25px !important;
   }
   .gallery-slideshow .slider-buttons .slider-button{
     display:none;
@@ -350,6 +358,9 @@ slideshow-component.gallery-slideshow:not([data-gallery-ready="true"]) .slidesho
   .gallery-slideshow .banner__text{
     font-size:27px;
     line-height:35px;
+  }
+  .gallery-slideshow .slider-buttons .slider-counter{
+    bottom: 20px !important;
   }
 }
 @media screen and (min-width:1930px){

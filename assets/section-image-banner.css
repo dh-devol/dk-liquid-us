@@ -88,11 +88,11 @@
   }
 }
 
-@media screen and (max-width:600px){
+/* @media screen and (max-width:600px){
   .banner--large:not(.banner--mobile-bottom):not(.banner--adapt) .banner__content {
     height: 142vw;
   }
-}
+} */
 
 /* @media screen and (min-width: 601px) and (max-width: 768px) {
   .banner--large:not(.banner--mobile-bottom):not(.banner--adapt) .banner__content {
