@@ -1701,7 +1701,7 @@ p.checbox-addon-heading {
 }
 .product .swiper-button-next:after, .swiper-button-prev:after {
   font-size: 30px;
-  filter: drop-shadow(-1px 0px 40px #000000) drop-shadow(0px 0px 25px #000000) drop-shadow(0px 0px 410px #000000);
+  filter: drop-shadow(-1px 0px 50px #000000) drop-shadow(0px 0px 15px #000000) drop-shadow(0px 0px 70px #000000);
 }
 .product .swiper-button-prev, .swiper-rtl .swiper-button-next {
   left: 30px;
@@ -2246,7 +2246,7 @@ body:has(.not-for-sale--oos) .restock-rocket-wrapper-inline {
   opacity: 1;
   padding: 0.3rem 0.9rem 0.5rem 1rem;
   font-size: 13px;
-  filter: drop-shadow(-1px 0px 40px #000000) drop-shadow(0px 0px 25px #000000) drop-shadow(0px 0px 410px #000000);
+  filter: drop-shadow(-1px 0px 15px #000000) drop-shadow(0px 0px 15px #000000) drop-shadow(0px 0px 100px #000000);
   font-family: 'Gill Sans Nova';
   letter-spacing:1px !important;
 }
