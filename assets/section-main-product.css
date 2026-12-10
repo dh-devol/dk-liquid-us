@@ -2258,7 +2258,7 @@ body:has(.not-for-sale--oos) .restock-rocket-wrapper-inline {
 }
   @media (max-width: 767px) {
   .product .product-gallery-swiper .swiper-pagination {
-    margin:0 0 10px 6% !important;
+    margin:0 0 8px 6% !important;
     padding:0;
   }
   .product .product-gallery-swiper .media-caption {
