@@ -86,9 +86,11 @@
   .banner--medium:not(.banner--mobile-bottom):not(.banner--adapt) .banner__content {
     min-height: 34rem;
   }
+}
 
+@media screen and (max-width:600px){
   .banner--large:not(.banner--mobile-bottom):not(.banner--adapt) .banner__content {
-   height: 142vw;
+    height: 142vw;
   }
 }
 
