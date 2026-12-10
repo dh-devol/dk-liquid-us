@@ -582,6 +582,10 @@ h6:empty {
   }
 }
 
+.video-placeholder-normal .video-placeholder-text-normal{
+  display: none !important;
+}
+
 /* Cookie bar end */
 
 .link,
