@@ -873,10 +873,10 @@ margin-bottom:0px !important
 }
 
   @media screen and (max-width:750px){
-    .subtitle__wrapper {
+   .page-our-staff .subtitle__wrapper {
       padding-top: 15px !important;
     }
-    .page-title-description:not(.catalogues__page-wrapper .page-title-description) {
+   .page-our-staff  .page-title-description:not(.catalogues__page-wrapper .page-title-description) {
       margin-bottom: 20px !important;
     }
     .custom-collapsible-content.staff-multicolumn .accordion {
