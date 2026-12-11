@@ -733,31 +733,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const selects = selectorWrapper.querySelectorAll("select");
 
+    // New logic to account for hooks and table drawers.  Hides/shows a dropdown (and its label) depending on the option chosen in another dropdown
     //kishan
-    function toggleFinishDropdown() {
-      const sizeSelect = selectorWrapper.querySelector(
-        'select[name="select-a-size"]'
-      );
+    function toggleDependentDropdowns() {
+      const rules = [
+        // [controlling select, dependent select, hide dependent when selected text is...]
+        ['select-a-size', 'select-a-finish', 'individual hooks (no rack)'],
+        ['select-a-style', 'select-drawer-hardware', 'without drawer'],
+      ];
 
-      const finishSelect = selectorWrapper.querySelector(
-        'select[name="select-a-finish"]'
-      );
+      rules.forEach(([controlName, dependentName, hideWhen]) => {
+        const control = selectorWrapper.querySelector(`select[name="${controlName}"]`);
+        const dependent = selectorWrapper.querySelector(`select[name="${dependentName}"]`);
+        if (!control || !dependent) return;
 
-      if (!sizeSelect || !finishSelect) return;
+        const selectedText = control.options[control.selectedIndex]?.text.trim().toLowerCase();
+        const display = selectedText === hideWhen ? 'none' : '';
 
-      const finishLabel = finishSelect.previousElementSibling;
-
-      const isIndividual =
-        sizeSelect.value === 'individual-hooks-no-rack';
-
-      finishSelect.style.display = isIndividual ? 'none' : '';
-
-      if (finishLabel?.tagName === 'LABEL') {
-        finishLabel.style.display = isIndividual ? 'none' : '';
-      }
+        dependent.style.display = display;
+        const label = dependent.previousElementSibling;
+        if (label?.tagName === 'LABEL') label.style.display = display;
+      });
     }
 
-    toggleFinishDropdown();
+    toggleDependentDropdowns();
 
     function toggleSwitchDropdown() {
       const pattressSelect = selectorWrapper.querySelector(
@@ -797,7 +796,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let switchSeq = 0;
 
     selectorWrapper.addEventListener("change", () => {
-      toggleFinishDropdown();
+      toggleDependentDropdowns();
       toggleSwitchDropdown();
 
       const selected = {};
