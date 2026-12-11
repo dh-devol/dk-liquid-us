@@ -4,11 +4,11 @@ if (!window.devolStaffGridHandlerAdded) {
   const desktop = window.matchMedia("(min-width: 750px)");
   const desktopColumns = window.matchMedia("(min-width: 990px)");
 
-  
-  const cardSelector =
-    ".staff-multicolumn .staff-row .multicolumn-list__item";
+  // staff container
+  const cardSelector = ".staff-multicolumn .staff-row .multicolumn-list__item";
 
-  function getParts(card) {
+  // get card elements by query selector
+    function getParts(card) {
     return {
       button: card.querySelector("button.title_arrow-wrapper"),
       summary: card.querySelector(".class-summary"),
@@ -17,6 +17,8 @@ if (!window.devolStaffGridHandlerAdded) {
     };
   }
 
+  // if biography is there, return if not create biography elements
+  // A new div is created for each staff on page load taking biography information from html, and restructuring in grid row.
   function prepareBiography(card, content) {
     if (content.querySelector(":scope > .staff-grid-biography")) {
       return;
@@ -50,6 +52,7 @@ if (!window.devolStaffGridHandlerAdded) {
     content.appendChild(biography);
   }
 
+  // set state of each card item (aria-expanded, active, open attributes)
   function setState(card, open) {
     const { button, summary, wrapper, content } = getParts(card);
     if (!button || !summary || !wrapper || !content) return;
@@ -63,6 +66,8 @@ if (!window.devolStaffGridHandlerAdded) {
     content.inert = !open;
     content.style.removeProperty("max-height");
   }
+
+  // reorganise Staff blocks so card are continuous per section
   function regroupStaff() {
     document
       .querySelectorAll(".staff-multicolumn .multicolumn-list")
@@ -73,7 +78,7 @@ if (!window.devolStaffGridHandlerAdded) {
 
         if (!rows.length) return;
 
-        // Remember the desktop editor setting before rebuilding rows.
+        // getting column number for desktop
         if (!list.dataset.staffDesktopColumns) {
           const originalColumns = parseInt(
             rows[0].style.getPropertyValue("--staff-columns"),
