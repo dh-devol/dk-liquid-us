@@ -99,24 +99,38 @@
             "product": "heirloom-pot-hanger"
           }
         },
+        "product_item_xwGgQN": {
+          "type": "product_item",
+          "settings": {
+            "product": "fancy-boudoir-mirror"
+          }
+        },
         "product_item_gtykUa": {
           "type": "product_item",
           "settings": {
             "product": "classic-fruitwood-table-6ft"
           }
         },
-        "product_item_xwGgQN": {
+        "product_item_w3ekUf": {
           "type": "product_item",
           "settings": {
-            "product": "fancy-boudoir-mirror"
+            "product": "shaker-table-6ft-drawer-heirloom-brass-classic-knob"
+          }
+        },
+        "product_item_WiFpW3": {
+          "type": "product_item",
+          "settings": {
+            "product": "peg-leg-table-6ft"
           }
         }
       },
       "block_order": [
         "product_item_eLkjX6",
         "product_item_nmxPrG",
+        "product_item_xwGgQN",
         "product_item_gtykUa",
-        "product_item_xwGgQN"
+        "product_item_w3ekUf",
+        "product_item_WiFpW3"
       ],
       "custom_css": [],
       "name": "Custom product list",
@@ -127,7 +141,7 @@
         "hide_subtitle": false,
         "image_width": "full",
         "image_ratio": "adapt",
-        "columns_desktop": 2,
+        "columns_desktop": 3,
         "column_alignment": "left",
         "show_secondary_image": true,
         "background_style": "primary",
