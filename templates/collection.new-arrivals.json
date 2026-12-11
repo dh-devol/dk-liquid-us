@@ -160,16 +160,22 @@
     "custom_product_list_bLCCXc": {
       "type": "custom-product-list",
       "blocks": {
-        "product_item_dC6TVN": {
+        "product_item_U9Yfgb": {
           "type": "product_item",
           "settings": {
-            "product": "amelie-doorknob-romilly-backplate"
+            "product": "petite-romilly-doorknob-petite-romilly-backplate"
           }
         },
         "product_item_3Hi79z": {
           "type": "product_item",
           "settings": {
             "product": "regency-ceiling-ring"
+          }
+        },
+        "product_item_dC6TVN": {
+          "type": "product_item",
+          "settings": {
+            "product": "amelie-doorknob-romilly-backplate"
           }
         },
         "product_item_8hjByD": {
@@ -180,8 +186,9 @@
         }
       },
       "block_order": [
-        "product_item_dC6TVN",
+        "product_item_U9Yfgb",
         "product_item_3Hi79z",
+        "product_item_dC6TVN",
         "product_item_8hjByD"
       ],
       "custom_css": [],
@@ -193,7 +200,7 @@
         "hide_subtitle": false,
         "image_width": "full",
         "image_ratio": "adapt",
-        "columns_desktop": 3,
+        "columns_desktop": 2,
         "column_alignment": "left",
         "show_secondary_image": true,
         "background_style": "primary",
