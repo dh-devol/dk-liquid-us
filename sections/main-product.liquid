@@ -901,7 +901,9 @@ document.addEventListener("DOMContentLoaded", () => {
           initCoverageCalculators(curProductWrapper);
           initAccordionScript(curProductWrapper);
           initSpecScript();
-          readmoreDescription();
+          {% if product.metafields.custom.read_more.value %}
+            readmoreDescription();
+          {% endif %}
 
           // Put focus back where the user was
           if (focusedName) {
