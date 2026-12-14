@@ -65,43 +65,43 @@
         "product_item_wnTzCk": {
           "type": "product_item",
           "settings": {
-            "product": "grand-heirloom-platters-antique-white"
+            "product": "amber-glaze-teapot-second"
           }
         },
-        "product_item_3n4gDP": {
+        "product_item_eMUHmJ": {
           "type": "product_item",
           "settings": {
-            "product": "oval-heirloom-platters-antique-white"
+            "product": "heirloom-petal-compote-second"
           }
         },
         "product_item_8ETyLE": {
           "type": "product_item",
           "settings": {
-            "product": "round-heirloom-platters-antique-white"
+            "product": "grand-heirloom-platters-antique-white-second"
           }
         },
         "product_item_cRzP6N": {
           "type": "product_item",
           "settings": {
-            "product": "heirloom-petal-bowl-sepia"
+            "product": "oval-heirloom-platters-indigo-blue-second"
           }
         },
         "product_item_KDiRNQ": {
           "type": "product_item",
           "settings": {
-            "product": "heirloom-petal-bowl-blue"
+            "product": "oval-heirloom-platters-antique-white-second"
           }
         },
         "product_item_RBYjQe": {
           "type": "product_item",
           "settings": {
-            "product": "amber-glaze-teapot"
+            "product": "oval-heirloom-platters-sea-green-second"
           }
         }
       },
       "block_order": [
         "product_item_wnTzCk",
-        "product_item_3n4gDP",
+        "product_item_eMUHmJ",
         "product_item_8ETyLE",
         "product_item_cRzP6N",
         "product_item_KDiRNQ",
