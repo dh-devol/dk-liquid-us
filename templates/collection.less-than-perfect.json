@@ -65,47 +65,26 @@
         "product_item_wnTzCk": {
           "type": "product_item",
           "settings": {
-            "product": "amber-glaze-teapot-second-uk"
+            "product": "amber-glaze-teapot-second"
           }
         },
         "product_item_eMUHmJ": {
           "type": "product_item",
           "settings": {
-            "product": "heirloom-petal-compote-second-uk"
+            "product": "heirloom-petal-compote-second"
           }
         },
         "product_item_8ETyLE": {
           "type": "product_item",
           "settings": {
-            "product": "grand-heirloom-platters-antique-white-second-uk"
-          }
-        },
-        "product_item_cRzP6N": {
-          "type": "product_item",
-          "settings": {
-            "product": "oval-heirloom-platters-indigo-blue-second"
-          }
-        },
-        "product_item_KDiRNQ": {
-          "type": "product_item",
-          "settings": {
-            "product": "oval-heirloom-platters-antique-white-second"
-          }
-        },
-        "product_item_RBYjQe": {
-          "type": "product_item",
-          "settings": {
-            "product": "oval-heirloom-platters-sea-green-second-uk"
+            "product": "grand-heirloom-platters-antique-white-second"
           }
         }
       },
       "block_order": [
         "product_item_wnTzCk",
         "product_item_eMUHmJ",
-        "product_item_8ETyLE",
-        "product_item_cRzP6N",
-        "product_item_KDiRNQ",
-        "product_item_RBYjQe"
+        "product_item_8ETyLE"
       ],
       "name": "Custom product list",
       "settings": {
@@ -130,12 +109,57 @@
         "padding_bottom": 0,
         "sectionname": ""
       }
+    },
+    "custom_product_list_He39d3": {
+      "type": "custom-product-list",
+      "blocks": {
+        "product_item_8DxYep": {
+          "type": "product_item",
+          "settings": {
+            "product": "oval-heirloom-platters-antique-white-second"
+          }
+        },
+        "product_item_dtiTqb": {
+          "type": "product_item",
+          "settings": {
+            "product": "oval-heirloom-platters-sea-green-second"
+          }
+        }
+      },
+      "block_order": [
+        "product_item_8DxYep",
+        "product_item_dtiTqb"
+      ],
+      "name": "Custom product list",
+      "settings": {
+        "title": "",
+        "heading_size": "hxl",
+        "subtitle": "",
+        "hide_subtitle": false,
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 2,
+        "column_alignment": "left",
+        "show_secondary_image": true,
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "show_top_border": false,
+        "show_bottom_border": false,
+        "color_scheme": "scheme-2",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "sectionname": ""
+      }
     }
   },
   "order": [
     "metaobject_gallery_slider_twrVFm",
     "banner",
     "product-grid",
-    "custom_product_list_bUNrEF"
+    "custom_product_list_bUNrEF",
+    "custom_product_list_He39d3"
   ]
 }
