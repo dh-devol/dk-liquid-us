@@ -81,7 +81,7 @@
       "settings": {
         "caption": "",
         "heading": "New York",
-        "heading_size": "h1",
+        "heading_size": "h0",
         "heading_alignment": "left",
         "layout": "none",
         "color_scheme": "scheme-2",
@@ -118,8 +118,8 @@
       "name": "Custom career",
       "settings": {
         "caption": "",
-        "heading": "California",
-        "heading_size": "h1",
+        "heading": "Los Angeles",
+        "heading_size": "h0",
         "heading_alignment": "left",
         "layout": "none",
         "color_scheme": "scheme-2",
