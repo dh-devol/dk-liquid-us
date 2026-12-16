@@ -640,13 +640,13 @@
     "order_details": {
       "marketing_section_title": "Letters from deVOL",
       "marketing_checkbox_label": "Be the first to hear about our latest designs, kitchen stories, and exclusive offers.",
-      "marketing_checkmark_label": "Preferences updated."
+      "marketing_checkmark_label": "Thank you, we hope you look forward to spotting us in your inbox soon."
     },
     "account_information": {
       "marketing_preferences": {
         "title": "Letters from deVOL",
         "email_label": "Be the first to hear about our latest designs, kitchen stories, and exclusive offers.",
-        "update_success": "Thank you, we hope you look forward to spotting us in your inbox soon.",
+        "update_success": "Preferences updated.",
         "unsubscribe_confirmation": {
           "description": "You’ll no longer receive email marketing from deVOL."
         }
