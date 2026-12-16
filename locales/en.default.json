@@ -616,7 +616,12 @@
             },
             "title": "Complete your order",
             "title_with_date": "Complete your order",
-            "title_due_on_fulfillment": "Complete your order"
+            "title_due_on_fulfillment": "Complete your order",
+            "banner_due": {
+              "one": "Awaiting payment",
+              "other": "Awaiting payment"
+            },
+            "banner_due_today": "Awaiting payment"
           }
         },
         "subtitle": "Created {{date}}"
