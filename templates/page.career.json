@@ -81,7 +81,7 @@
       "settings": {
         "caption": "",
         "heading": "New York",
-        "heading_size": "h0",
+        "heading_size": "h1",
         "heading_alignment": "left",
         "layout": "none",
         "color_scheme": "scheme-2",
@@ -119,7 +119,7 @@
       "settings": {
         "caption": "",
         "heading": "California",
-        "heading_size": "h0",
+        "heading_size": "h1",
         "heading_alignment": "left",
         "layout": "none",
         "color_scheme": "scheme-2",
