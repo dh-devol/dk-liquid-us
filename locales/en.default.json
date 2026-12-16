@@ -586,7 +586,8 @@
         "canceled_label": "Cancelled",
         "submitted_label": "Review your basket",
         "submitted_description": "Please check your items before proceeding.",
-        "canceled_title": "Your order has been cancelled."
+        "canceled_title": "Your order has been cancelled.",
+        "confirmed_description_shipping": "We're preparing your items for dispatch."
       },
       "order_list": {
         "payment_status": {
