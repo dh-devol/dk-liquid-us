@@ -567,7 +567,9 @@
     },
     "orders": {
       "order_status": {
-        "canceled_label": "Cancelled"
+        "canceled_label": "Cancelled",
+        "submitted_label": "Review your basket",
+        "submitted_description": "Please check your items before proceeding."
       },
       "order_list": {
         "payment_status": {
@@ -575,6 +577,19 @@
             "due_without_date": "Due"
           }
         }
+      }
+    },
+    "B2B": {
+      "draft_order_details": {
+        "payment_status": {
+          "draft": {
+            "submitted": {
+              "description": "Please let us know if you need to make any changes.",
+              "title": "Pay to confirm your order"
+            }
+          }
+        },
+        "subtitle": "Created {{date}}"
       }
     }
   }
