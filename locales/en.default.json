@@ -631,6 +631,11 @@
         },
         "subtitle": "Created {{date}}"
       }
+    },
+    "order_details": {
+      "marketing_section_title": "Letters from deVOL",
+      "marketing_checkbox_label": "Be the first to hear about our latest designs, kitchen stories, and exclusive offers.",
+      "marketing_checkmark_label": "Thank you, we hope you look forward to spotting us in your inbox soon."
     }
   }
 }
