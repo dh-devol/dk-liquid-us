@@ -555,7 +555,23 @@
         "card_number_placeholder": " ",
         "name_on_card_placeholder": " ",
         "card_expiry_placeholder": " ",
-        "card_verification_value_placeholder": " "
+        "card_verification_value_placeholder": " ",
+        "pending_payment": {
+          "oxxo": {
+            "important_details": {
+              "canceled_by_expiry": "Your order will be cancelled if payment isn't received by {{ date }}.",
+              "canceled_when_expired": "Your order will be cancelled if payment isn't received before the voucher expires."
+            }
+          }
+        }
+      },
+      "payment_errors": {
+        "cancelled_payment": "Your payment was cancelled. Try again or use a different payment method."
+      },
+      "thank_you": {
+        "cancelled_page_title": "Order cancelled",
+        "cancelled_title": "Your order has been cancelled",
+        "cancelled_description": "Your order was cancelled on {{ date }}. Contact us if you have any questions."
       }
     }
   },
@@ -569,7 +585,8 @@
       "order_status": {
         "canceled_label": "Cancelled",
         "submitted_label": "Review your basket",
-        "submitted_description": "Please check your items before proceeding."
+        "submitted_description": "Please check your items before proceeding.",
+        "canceled_title": "Your order has been cancelled."
       },
       "order_list": {
         "payment_status": {
@@ -587,6 +604,9 @@
               "description": "Please let us know if you need to make any changes.",
               "title": "Pay to confirm your order"
             }
+          },
+          "canceled": {
+            "title": "Payment cancelled"
           }
         },
         "subtitle": "Created {{date}}"
