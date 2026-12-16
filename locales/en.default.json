@@ -632,7 +632,8 @@
             "banner_due_today": "Awaiting payment",
             "description_partially_paid": "Please pay the outstanding balance on your items to proceed.",
             "description_due_on_receipt_partially_paid": "Please pay the outstanding balance on your items to proceed.",
-            "description_due_on_receipt": "You'll receive an invoice if payment is due."
+            "description_due_on_receipt": "You'll receive an invoice if payment is due.",
+            "title_due_on_receipt": "Awaiting payment"
           }
         },
         "subtitle": "Created {{date}}"
