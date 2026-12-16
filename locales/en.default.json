@@ -573,6 +573,11 @@
         "cancelled_title": "Your order has been cancelled",
         "cancelled_description": "Your order was cancelled on {{ date }}. Contact us if you have any questions."
       }
+    },
+    "email_marketing": {
+      "unsubscribe_confirm": {
+        "description": "You’ll no longer receive email marketing from deVOL."
+      }
     }
   },
   "customer_accounts": {
