@@ -621,7 +621,9 @@
               "one": "Awaiting payment",
               "other": "Awaiting payment"
             },
-            "banner_due_today": "Awaiting payment"
+            "banner_due_today": "Awaiting payment",
+            "description_partially_paid": "Please pay the outstanding balance on your items to proceed.",
+            "description_due_on_receipt_partially_paid": "Please pay the outstanding balance on your items to proceed."
           }
         },
         "subtitle": "Created {{date}}"
