@@ -146,6 +146,7 @@
       "block_order": [
         "text_7phFa9"
       ],
+      "disabled": true,
       "name": "Careers empty state",
       "settings": {
         "desktop_content_position": "center",
