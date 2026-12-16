@@ -591,7 +591,8 @@
       "order_list": {
         "payment_status": {
           "list_view": {
-            "due_without_date": "Due"
+            "due_without_date": "Due",
+            "overdue": "Complete your order"
           }
         }
       }
@@ -607,6 +608,12 @@
           },
           "canceled": {
             "title": "Payment cancelled"
+          },
+          "pending": {
+            "banner_overdue": {
+              "one": "Awaiting payment",
+              "other": "Awaiting payment"
+            }
           }
         },
         "subtitle": "Created {{date}}"
