@@ -639,7 +639,9 @@
     },
     "account_information": {
       "marketing_preferences": {
-        "title": "Letters from deVOL"
+        "title": "Letters from deVOL",
+        "email_label": "Be the first to hear about our latest designs, kitchen stories, and exclusive offers.",
+        "update_success": "Thank you, we hope you look forward to spotting us in your inbox soon."
       }
     }
   }
