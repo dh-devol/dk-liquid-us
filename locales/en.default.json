@@ -588,7 +588,8 @@
         "submitted_description": "Please check your items before proceeding.",
         "canceled_title": "Your order has been cancelled.",
         "confirmed_description_shipping": "We're preparing your items for dispatch.",
-        "multiple_shipments_label": "Confirmed"
+        "multiple_shipments_label": "Confirmed",
+        "confirmed_description_awaiting_payment": "We're preparing your items for dispatch."
       },
       "order_list": {
         "payment_status": {
