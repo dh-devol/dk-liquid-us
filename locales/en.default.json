@@ -613,7 +613,10 @@
             "banner_overdue": {
               "one": "Awaiting payment",
               "other": "Awaiting payment"
-            }
+            },
+            "title": "Complete your order",
+            "title_with_date": "Complete your order",
+            "title_due_on_fulfillment": "Complete your order"
           }
         },
         "subtitle": "Created {{date}}"
