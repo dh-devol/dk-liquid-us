@@ -572,6 +572,11 @@
         "cancelled_page_title": "Order cancelled",
         "cancelled_title": "Your order has been cancelled",
         "cancelled_description": "Your order was cancelled on {{ date }}. Contact us if you have any questions."
+      },
+      "tax": {
+        "attribution": {
+          "orders_sold_by_shop_name": " "
+        }
       }
     },
     "email_marketing": {
