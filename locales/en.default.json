@@ -634,6 +634,11 @@
             "description_due_on_receipt_partially_paid": "Please pay the outstanding balance on your items to proceed.",
             "description_due_on_receipt": "You'll receive an invoice if payment is due.",
             "title_due_on_receipt": "Awaiting payment"
+          },
+          "refund": {
+            "description_full_refund": "A full refund has been issued for this order.",
+            "description_single_refund": "A partial refund has been issued for this order.",
+            "description_multiple_refunds": "Partial refunds have been issued for this order."
           }
         },
         "subtitle": "Created {{date}}"
