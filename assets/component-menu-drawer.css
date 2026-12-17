@@ -185,7 +185,7 @@ menu-drawer > details[open] > summary::before {
 .js .menu-drawer__menu li #Details-menu-drawer-online-shop-support,
 .js .menu-drawer__menu li #HeaderDrawer-kitchens-order-a-brochure,
 .js .menu-drawer__menu li #Details-menu-drawer-about-contact {
-  margin-bottom: 4rem;
+  margin-bottom: 6.5rem;
 }
 
 .js .menu-drawer__menu li.grid__item {
@@ -404,6 +404,54 @@ menu-drawer > details[open] > summary::before {
   padding: 0 0 0.8em !important;
   line-height: 1.5em;
 }
+.account__wrapper {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  display: flex;
+}
+.account__button {
+  display: block;
+  padding: 0 45px 0 30px!important;
+  background: #ffffff;
+  flex:1;
+  min-width:0;
+}
+.account__button a {
+  text-decoration: none;
+  color: #595959;
+  font-size: 1.15em;
+  line-height: 1.5em;
+  display: block;
+  padding: 20px 0;
+  border-top: 1px solid #f1f3f5;
+}
+.account__wrapper > .account__button:first-child:not(:only-child) {
+  padding-right: 0 !important;
+  flex: 0 0 auto;
+}
+.account__wrapper > .account__button:first-child:not(:only-child) a {
+  padding: 20px 40px 20px 0;
+}
+.account__wrapper > .account__button:last-child:not(:only-child) {
+  padding-left: 0 !important;
+}
+
+/* Submenus containing featured images */
+.js .menu-drawer__submenu:has(> .mega__image-menu) {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* Great-grandchild menus without an inner-submenu wrapper */
+.js .menu-drawer__submenu:not(:has(> .menu-drawer__inner-submenu)) {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.js .menu-drawer__submenu:has(details[open]) {
+  overflow-y: hidden;
+}
 .mega_menu--title{
   padding: 0 30px;
   margin-top:48px;
@@ -416,7 +464,10 @@ menu-drawer > details[open] > summary::before {
 }
 #menu-drawer .mega__image-menu ul{
   padding-top:0;
-  padding-bottom:30px;
+  padding-bottom:60px;
+}
+#menu-drawer .menu-drawer__navigation ul li ul li ul li ul{
+  padding-bottom: 6.5rem;
 }
 #menu-drawer .mega__image-menu .mega-menu_image{
   width: 100%;
@@ -454,4 +505,9 @@ menu-drawer > details[open] > summary::before {
 #menu-drawer .list-menu__item a{
   text-decoration:none;
   color:currentcolor;
+}
+@media (max-width:767px) {
+  .account__button {
+    padding: 0 30px!important;
+  }
 }
