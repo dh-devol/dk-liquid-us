@@ -962,7 +962,7 @@ class SliderComponent extends HTMLElement {
   }
   initPages() {
     this.isGallerySlideshowDesktop =
-      this.isGallerySlideshow && window.matchMedia('(min-width: 601px)').matches;
+      this.isGallerySlideshow && window.matchMedia('(min-width: 767px)').matches;
       this.sliderItemsToShow = Array.from(this.sliderItems).filter((element) => {
         if (this.isGallerySlideshowDesktop && element.classList.contains('gallery-loop-clone')) {
           return false;

@@ -118,9 +118,7 @@
         </a>
 
         {%- comment -%} Mobile pagination dots {%- endcomment -%}
-        {% if page.metafields.custom.breakdown_costs.value != blank %}
           <div class="swiper-pagination medium-hide large-up-hide"></div>
-        {% endif %}
       </div>
 
       {%- comment -%} Desktop thumbnail strip {%- endcomment -%}
@@ -170,6 +168,7 @@
     if (isMobile) {
       swiperConfig.pagination = {
         el: '.metafield-gallery-swiper-{{ section.id }} .swiper-pagination',
+        type: 'fraction',
         clickable: true,
       };
     } else {
