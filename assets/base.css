@@ -2666,8 +2666,7 @@ input[type='checkbox'] {
 .header__icon:not(.header__icon--summary),
 .header__icon span {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  justify-content: right;
 }
 
 .header__icon {
@@ -2692,6 +2691,12 @@ input[type='checkbox'] {
   transform: scale(1.07);
 }
 
+.header__icon--account:hover,
+.header__icon--cart:hover{
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .header__icon .icon {
   height: 2rem;
   width: 2rem;
@@ -2700,10 +2705,15 @@ input[type='checkbox'] {
 }
 
 .header__icon,
-.header__icon--cart .icon,
-.header__icon--account {
+.header__icon--cart .icon {
   height: 4.4rem;
   width: 4.4rem;
+  padding: 0;
+}
+
+.header__icon--account {
+  height: 4.4rem;
+  width: 10rem;
   padding: 0;
 }
 
