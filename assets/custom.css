@@ -458,6 +458,7 @@ header-menu {
     font-size: 16px;
     line-height: normal;
     margin-left: 2px;
+    margin-top: 1px;
 }
 .page-our-story .editorials-section .editorials-page-separator,
 .page-our-story .editorials-section .editorials-title {
@@ -1513,7 +1514,7 @@ main:not(:has(.showroom-description-page)) .rich-text__blocks .hxxl {
     left:0;
 }  
 .header__icons {
-  gap: 30px;
+  gap: 36px;
 }
 }
 @media screen and (max-width:1100px){
