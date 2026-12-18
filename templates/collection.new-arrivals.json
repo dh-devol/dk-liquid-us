@@ -160,16 +160,34 @@
     "custom_product_list_bLCCXc": {
       "type": "custom-product-list",
       "blocks": {
+        "product_item_XzYtce": {
+          "type": "product_item",
+          "settings": {
+            "product": "georgian-rim-lock-left-hand"
+          }
+        },
+        "product_item_nwgAU6": {
+          "type": "product_item",
+          "settings": {
+            "product": "romilly-doorknob-georgian-rim-lock-left-hand"
+          }
+        },
+        "product_item_tQADnG": {
+          "type": "product_item",
+          "settings": {
+            "product": "clothilde-doorknob-georgian-rim-lock-left-hand"
+          }
+        },
+        "product_item_bM3deG": {
+          "type": "product_item",
+          "settings": {
+            "product": "clarice-round-escutcheon"
+          }
+        },
         "product_item_U9Yfgb": {
           "type": "product_item",
           "settings": {
             "product": "petite-romilly-doorknob-petite-romilly-backplate"
-          }
-        },
-        "product_item_3Hi79z": {
-          "type": "product_item",
-          "settings": {
-            "product": "regency-ceiling-ring"
           }
         },
         "product_item_dC6TVN": {
@@ -177,8 +195,51 @@
           "settings": {
             "product": "amelie-doorknob-romilly-backplate"
           }
+        }
+      },
+      "block_order": [
+        "product_item_XzYtce",
+        "product_item_nwgAU6",
+        "product_item_tQADnG",
+        "product_item_bM3deG",
+        "product_item_U9Yfgb",
+        "product_item_dC6TVN"
+      ],
+      "custom_css": [],
+      "name": "Custom product list",
+      "settings": {
+        "title": "",
+        "heading_size": "hxxl",
+        "subtitle": "",
+        "hide_subtitle": false,
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "show_secondary_image": true,
+        "background_style": "primary",
+        "button_label": "",
+        "button_link": "shopify://collections/switches-sockets-heirloom-brass",
+        "show_top_border": false,
+        "show_bottom_border": false,
+        "color_scheme": "scheme-2",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "sectionname": ""
+      }
+    },
+    "custom_product_list_bBW6tb": {
+      "type": "custom-product-list",
+      "blocks": {
+        "product_item_HVP97L": {
+          "type": "product_item",
+          "settings": {
+            "product": "regency-ceiling-ring"
+          }
         },
-        "product_item_8hjByD": {
+        "product_item_dbMprR": {
           "type": "product_item",
           "settings": {
             "product": "shutter-dog"
@@ -186,10 +247,8 @@
         }
       },
       "block_order": [
-        "product_item_U9Yfgb",
-        "product_item_3Hi79z",
-        "product_item_dC6TVN",
-        "product_item_8hjByD"
+        "product_item_HVP97L",
+        "product_item_dbMprR"
       ],
       "custom_css": [],
       "name": "Custom product list",
@@ -998,6 +1057,7 @@
     "custom_product_list_tDfCBP",
     "custom_product_list_9TAYE8",
     "custom_product_list_bLCCXc",
+    "custom_product_list_bBW6tb",
     "custom_product_list_nmPTWn",
     "custom_product_list_WyiikV",
     "custom_product_list_zBPUp4",
