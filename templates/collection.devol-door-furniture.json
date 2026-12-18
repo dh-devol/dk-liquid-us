@@ -117,6 +117,30 @@
             "product": "elodie-pull-handle"
           }
         },
+        "product_item_zMiyMG": {
+          "type": "product_item",
+          "settings": {
+            "product": "georgian-rim-lock-left-hand"
+          }
+        },
+        "product_item_jJjT7D": {
+          "type": "product_item",
+          "settings": {
+            "product": "romilly-doorknob-georgian-rim-lock-left-hand"
+          }
+        },
+        "product_item_FTkNJN": {
+          "type": "product_item",
+          "settings": {
+            "product": "clothilde-doorknob-georgian-rim-lock-left-hand"
+          }
+        },
+        "product_item_7LkaWc": {
+          "type": "product_item",
+          "settings": {
+            "product": "clarice-round-escutcheon"
+          }
+        },
         "product_item_UkYYbm": {
           "type": "product_item",
           "settings": {
@@ -127,6 +151,12 @@
           "type": "product_item",
           "settings": {
             "product": "weavers-hand-door-knocker"
+          }
+        },
+        "product_item_EPQQBb": {
+          "type": "product_item",
+          "settings": {
+            "product": "shutter-dog"
           }
         }
       },
@@ -140,8 +170,13 @@
         "product_item_n6UWii",
         "product_item_EmQaKw",
         "product_item_YX4NXj",
+        "product_item_zMiyMG",
+        "product_item_jJjT7D",
+        "product_item_FTkNJN",
+        "product_item_7LkaWc",
         "product_item_UkYYbm",
-        "product_item_XNpmAf"
+        "product_item_XNpmAf",
+        "product_item_EPQQBb"
       ],
       "custom_css": [],
       "name": "Custom product list",
