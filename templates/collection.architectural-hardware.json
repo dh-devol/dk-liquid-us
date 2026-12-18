@@ -99,6 +99,12 @@
             "product": "clarice-doorknob-romilly-backplate"
           }
         },
+        "product_item_CyCwDm": {
+          "type": "product_item",
+          "settings": {
+            "product": "jumeaux-door-handle"
+          }
+        },
         "product_item_XFpaKJ": {
           "type": "product_item",
           "settings": {
@@ -115,6 +121,30 @@
           "type": "product_item",
           "settings": {
             "product": "elodie-pull-handle"
+          }
+        },
+        "product_item_Nzieje": {
+          "type": "product_item",
+          "settings": {
+            "product": "georgian-rim-lock-left-hand"
+          }
+        },
+        "product_item_bz9V9k": {
+          "type": "product_item",
+          "settings": {
+            "product": "romilly-doorknob-georgian-rim-lock-left-hand"
+          }
+        },
+        "product_item_nyphrQ": {
+          "type": "product_item",
+          "settings": {
+            "product": "clothilde-doorknob-georgian-rim-lock-left-hand"
+          }
+        },
+        "product_item_f8H944": {
+          "type": "product_item",
+          "settings": {
+            "product": "clarice-round-escutcheon"
           }
         },
         "product_item_rEjaU3": {
@@ -143,9 +173,14 @@
         "product_item_8kdAkL",
         "product_item_qMtGkR",
         "product_item_xDhtMX",
+        "product_item_CyCwDm",
         "product_item_XFpaKJ",
         "product_item_ikUtR3",
         "product_item_PUJqXb",
+        "product_item_Nzieje",
+        "product_item_bz9V9k",
+        "product_item_nyphrQ",
+        "product_item_f8H944",
         "product_item_rEjaU3",
         "product_item_7i84kc",
         "product_item_A8tbtN"
