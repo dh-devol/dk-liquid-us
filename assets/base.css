@@ -2701,6 +2701,12 @@ input[type='checkbox'] {
   text-underline-offset: 2px;
 }
 
+.header__icon--account:hover,
+.header__icon--cart:hover{
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .header__icon .icon {
   height: 2rem;
   width: 2rem;
@@ -2787,6 +2793,21 @@ menu-drawer + .header__search {
 
 .header--top-center * > .header__search {
   display: inline-flex;
+}
+
+@media (max-width: 989px) {
+    .header__icon:not(.header__icon--summary),
+  .header__icon span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .header__icon--account {
+    height: 4.4rem;
+    width: 4.4rem;
+    padding: 0;
+  }
 }
 
 @media screen and (min-width: 990px) {
