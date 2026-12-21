@@ -98,66 +98,6 @@
           "settings": {
             "product": "clarice-doorknob-romilly-backplate"
           }
-        },
-        "product_item_n6UWii": {
-          "type": "product_item",
-          "settings": {
-            "product": "ottilie-door-handle-ottilie-backplate"
-          }
-        },
-        "product_item_EmQaKw": {
-          "type": "product_item",
-          "settings": {
-            "product": "eglantine-drop-handle-romilly-backplate"
-          }
-        },
-        "product_item_YX4NXj": {
-          "type": "product_item",
-          "settings": {
-            "product": "elodie-pull-handle"
-          }
-        },
-        "product_item_zMiyMG": {
-          "type": "product_item",
-          "settings": {
-            "product": "georgian-rim-lock-left-hand"
-          }
-        },
-        "product_item_jJjT7D": {
-          "type": "product_item",
-          "settings": {
-            "product": "romilly-doorknob-georgian-rim-lock-left-hand"
-          }
-        },
-        "product_item_FTkNJN": {
-          "type": "product_item",
-          "settings": {
-            "product": "clothilde-doorknob-georgian-rim-lock-left-hand"
-          }
-        },
-        "product_item_7LkaWc": {
-          "type": "product_item",
-          "settings": {
-            "product": "clarice-round-escutcheon"
-          }
-        },
-        "product_item_UkYYbm": {
-          "type": "product_item",
-          "settings": {
-            "product": "grand-romilly-centre-pull"
-          }
-        },
-        "product_item_XNpmAf": {
-          "type": "product_item",
-          "settings": {
-            "product": "weavers-hand-door-knocker"
-          }
-        },
-        "product_item_EPQQBb": {
-          "type": "product_item",
-          "settings": {
-            "product": "shutter-dog"
-          }
         }
       },
       "block_order": [
@@ -166,17 +106,94 @@
         "product_item_9iiwNx",
         "product_item_FdqUPP",
         "product_item_xTaNfh",
-        "product_item_VkXUEj",
-        "product_item_n6UWii",
-        "product_item_EmQaKw",
-        "product_item_YX4NXj",
-        "product_item_zMiyMG",
-        "product_item_jJjT7D",
-        "product_item_FTkNJN",
-        "product_item_7LkaWc",
-        "product_item_UkYYbm",
-        "product_item_XNpmAf",
-        "product_item_EPQQBb"
+        "product_item_VkXUEj"
+      ],
+      "custom_css": [],
+      "name": "Custom product list",
+      "settings": {
+        "title": "",
+        "heading_size": "hxl",
+        "subtitle": "",
+        "hide_subtitle": false,
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "show_secondary_image": true,
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "show_top_border": false,
+        "show_bottom_border": false,
+        "color_scheme": "scheme-2",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "sectionname": ""
+      }
+    },
+    "custom_product_list_UaMbQf": {
+      "type": "custom-product-list",
+      "blocks": {
+        "product_item_DrzAqA": {
+          "type": "product_item",
+          "settings": {
+            "product": "jumeaux-door-handle"
+          }
+        },
+        "product_item_CPtbra": {
+          "type": "product_item",
+          "settings": {
+            "product": "ottilie-door-handle-ottilie-backplate"
+          }
+        },
+        "product_item_EtzMAE": {
+          "type": "product_item",
+          "settings": {
+            "product": "eglantine-drop-handle-romilly-backplate"
+          }
+        },
+        "product_item_JrLi6C": {
+          "type": "product_item",
+          "settings": {
+            "product": "elodie-pull-handle"
+          }
+        },
+        "product_item_cMVzqw": {
+          "type": "product_item",
+          "settings": {
+            "product": "georgian-rim-lock-left-hand"
+          }
+        },
+        "product_item_eeKfJn": {
+          "type": "product_item",
+          "settings": {
+            "product": "romilly-doorknob-georgian-rim-lock-left-hand"
+          }
+        },
+        "product_item_WBVzmt": {
+          "type": "product_item",
+          "settings": {
+            "product": "clothilde-doorknob-georgian-rim-lock-left-hand"
+          }
+        },
+        "product_item_aUmqYV": {
+          "type": "product_item",
+          "settings": {
+            "product": "clarice-round-escutcheon"
+          }
+        }
+      },
+      "block_order": [
+        "product_item_DrzAqA",
+        "product_item_CPtbra",
+        "product_item_EtzMAE",
+        "product_item_JrLi6C",
+        "product_item_cMVzqw",
+        "product_item_eeKfJn",
+        "product_item_WBVzmt",
+        "product_item_aUmqYV"
       ],
       "custom_css": [],
       "name": "Custom product list",
@@ -202,12 +219,66 @@
         "padding_bottom": 0,
         "sectionname": ""
       }
+    },
+    "custom_product_list_GLgVeG": {
+      "type": "custom-product-list",
+      "blocks": {
+        "product_item_FNeNYh": {
+          "type": "product_item",
+          "settings": {
+            "product": "grand-romilly-centre-pull"
+          }
+        },
+        "product_item_eEjTcx": {
+          "type": "product_item",
+          "settings": {
+            "product": "weavers-hand-door-knocker"
+          }
+        },
+        "product_item_ncDxbw": {
+          "type": "product_item",
+          "settings": {
+            "product": "shutter-dog"
+          }
+        }
+      },
+      "block_order": [
+        "product_item_FNeNYh",
+        "product_item_eEjTcx",
+        "product_item_ncDxbw"
+      ],
+      "custom_css": [],
+      "name": "Custom product list",
+      "settings": {
+        "title": "",
+        "heading_size": "hxl",
+        "subtitle": "",
+        "hide_subtitle": false,
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "columns_desktop": 3,
+        "column_alignment": "left",
+        "show_secondary_image": true,
+        "background_style": "none",
+        "button_label": "",
+        "button_link": "",
+        "show_top_border": false,
+        "show_bottom_border": false,
+        "color_scheme": "scheme-2",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "sectionname": ""
+      }
     }
   },
   "order": [
     "metaobject_gallery_slider_zYd76f",
     "banner",
     "product-grid",
-    "custom_product_list_8paG99"
+    "custom_product_list_8paG99",
+    "custom_product_list_UaMbQf",
+    "custom_product_list_GLgVeG"
   ]
 }
