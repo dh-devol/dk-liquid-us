@@ -2701,12 +2701,6 @@ input[type='checkbox'] {
   text-underline-offset: 2px;
 }
 
-.header__icon--account:hover,
-.header__icon--cart:hover{
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
 .header__icon .icon {
   height: 2rem;
   width: 2rem;
