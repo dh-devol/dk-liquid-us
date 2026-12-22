@@ -1523,20 +1523,16 @@ class SliderComponent extends HTMLElement {
         const linkElements = item.querySelectorAll('a');
 
         if (index === this.currentPage - 1) {
-          if (linkElements.length) {
-            linkElements.forEach((link) => {
-              link.removeAttribute('tabindex');
-            });
-          }
+          linkElements.forEach((link) => {
+            link.removeAttribute('tabindex');
+          });
 
           item.setAttribute('aria-hidden', 'false');
           item.removeAttribute('tabindex');
         } else {
-          if (linkElements.length) {
-            linkElements.forEach((link) => {
-              link.setAttribute('tabindex', '-1');
-            });
-          }
+          linkElements.forEach((link) => {
+            link.setAttribute('tabindex', '-1');
+          });
 
           item.setAttribute('aria-hidden', 'true');
           item.setAttribute('tabindex', '-1');
@@ -1546,8 +1542,247 @@ class SliderComponent extends HTMLElement {
 
     this.wasClicked = false;
     this.preloadNearbySlides();
+    this.syncBannerVideos();
   }
 
+  setupBannerVideos() {
+    this.querySelectorAll('.banner-video-wrap').forEach((wrap) => {
+      if (wrap.dataset.videoReady === 'true') return;
+
+      const video = wrap.querySelector('video');
+      const iframe = wrap.querySelector('iframe');
+      const button = wrap.querySelector('.banner-video-toggle');
+      const icon = button?.querySelector('span');
+
+      if ((!video && !iframe)|| !button || !icon) return;
+
+      // Vimeo's SDK must load before initialising an iframe.
+    if (!video && !window.Vimeo?.Player) return;
+
+    const updateButton = (paused) => {
+      button.setAttribute(
+        'aria-label',
+        paused ? 'Play video' : 'Pause video'
+      );
+
+      icon.innerHTML = paused
+        ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>'
+        : '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+    };
+
+    let media;
+
+    if (video) {
+      video.muted = true;
+      video.playsInline = true;
+      video.preload = 'auto';
+      video.loop = true;
+
+      const mobile = window.matchMedia('(max-width: 767px)').matches;
+
+      const videoSrc = mobile
+        ? video.dataset.mobileSrc || video.dataset.desktopSrc
+        : video.dataset.desktopSrc;
+
+      if (videoSrc) {
+        video.src = videoSrc;
+        video.load();
+      }
+
+      media = {
+        play: () => video.play(),
+        pause: () => {
+          video.pause();
+          return Promise.resolve();
+        },
+        getPaused: () => Promise.resolve(
+          video.paused || video.ended
+        ),
+      };
+
+      video.addEventListener('play', () => updateButton(false));
+      video.addEventListener('pause', () => updateButton(true));
+      video.addEventListener('ended', () => updateButton(true));
+    } else {
+      const player = new window.Vimeo.Player(iframe);
+
+      Promise.all([
+        player.getVideoWidth(),
+        player.getVideoHeight(),
+      ])
+        .then(([videoWidth, videoHeight]) => {
+          if (!videoWidth || !videoHeight) return;
+
+          const videoRatio = videoWidth / videoHeight;
+
+          const resizeVimeo = () => {
+            const { width, height } = wrap.getBoundingClientRect();
+
+            if (!width || !height) return;
+
+            const coverWidth = Math.max(width, height * videoRatio);
+            const coverHeight = coverWidth / videoRatio;
+
+            wrap.style.setProperty('--vimeo-width', `${coverWidth}px`);
+            wrap.style.setProperty('--vimeo-height', `${coverHeight}px`);
+          };
+
+          wrap.vimeoResizeObserver?.disconnect();
+          wrap.vimeoResizeObserver = new ResizeObserver(resizeVimeo);
+          wrap.vimeoResizeObserver.observe(wrap);
+
+          resizeVimeo();
+        })
+        .catch((error) => {
+          console.warn('Could not size Vimeo video:', error);
+        });
+      // Prepare once; playback waits for these settings.
+      const ready = player.ready().then(async () => {
+        await player.setVolume(0);
+        await player.setLoop(true);
+      });
+
+      media = {
+        play: async () => {
+          await ready;
+          return player.play();
+        },
+        pause: async () => {
+          await ready;
+          return player.pause();
+        },
+        getPaused: async () => {
+          await ready;
+          return player.getPaused();
+        },
+      };
+
+      player.on('play', () => updateButton(false));
+      player.on('pause', () => updateButton(true));
+      player.on('ended', () => updateButton(true));
+    }
+
+    wrap.bannerMedia = media;
+    wrap.dataset.videoReady = 'true';
+
+    button.addEventListener('click', async (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+
+      try {
+        const paused = await media.getPaused();
+
+        if (paused) {
+          await media.play();
+        } else {
+          await media.pause();
+        }
+      } catch (error) {
+        console.warn('Banner video control failed:', error);
+      }
+    });
+
+      updateButton(true);
+    });
+  }
+
+  syncBannerVideos() {
+    this.setupBannerVideos();
+
+    if (!this.bannerSlideObserver) {
+    this.bannerSlideObserver = new MutationObserver(() => {
+      this.updateBannerVideoPlayback();
+    });
+
+    this.bannerSlideObserver.observe(this, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['aria-hidden'],
+    });
+  }
+
+    if (!this.bannerVideoObserver) {
+      this.bannerVideoObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.bannerInView =
+              entry.isIntersecting &&
+              entry.intersectionRatio >= 0.25;
+          });
+
+          this.updateBannerVideoPlayback();
+        },
+        { threshold: [0, 0.25] }
+      );
+
+      this.bannerVideoViewports = new Set();
+    }
+
+    this.querySelectorAll('.banner-video-wrap').forEach((wrap) => {
+      const viewport = wrap.closest('.slideshow');
+
+      if (!viewport || this.bannerVideoViewports.has(viewport)) {
+        return;
+      }
+
+      // Stay paused until the observer confirms visibility.
+      viewport.bannerInView = false;
+      this.bannerVideoViewports.add(viewport);
+      this.bannerVideoObserver.observe(viewport);
+    });
+
+    this.updateBannerVideoPlayback();
+  }
+
+  updateBannerVideoPlayback() {
+    this.querySelectorAll('.banner-video-wrap').forEach((wrap) => {
+      const media = wrap.bannerMedia;
+      const button = wrap.querySelector('.banner-video-toggle');
+      const iframe = wrap.querySelector('iframe');
+      const slide = wrap.closest('.slideshow__slide');
+      const viewport = slide?.closest('.slideshow');
+
+      if (!media || !slide || !viewport) return;
+
+      const isActive =
+        slide.getAttribute('aria-hidden') === 'false';
+
+      const shouldPlay =
+        isActive && viewport.bannerInView === true;
+
+      if (button) button.tabIndex = shouldPlay ? 0 : -1;
+      if (iframe) iframe.tabIndex = shouldPlay ? 0 : -1;
+
+      const playbackState = shouldPlay ? 'true' : 'false';
+
+      if (wrap.dataset.videoActive === playbackState) return;
+      wrap.dataset.videoActive = playbackState;
+
+      cancelAnimationFrame(wrap.videoPauseFrame);
+
+      wrap.bannerPlaybackQueue = (
+        wrap.bannerPlaybackQueue || Promise.resolve()
+      )
+        .catch(() => {})
+        .then(async () => {
+          // Always act on the latest visibility/slide state.
+          if (wrap.dataset.videoActive !== 'true') {
+            await media.pause();
+            return;
+          }
+
+          await media.play();
+
+          // The slide may have changed while play() was pending.
+          if (wrap.dataset.videoActive !== 'true') {
+            await media.pause();
+          }
+        })
+        .catch((error) => {
+          console.warn('Banner video playback failed:', error);
+        });
+    });
+  }
 
   applyAnimationToAnnouncementBar(button = 'next') {
     if (!this.announcementBarSlider) return;
