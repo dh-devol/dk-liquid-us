@@ -2247,7 +2247,7 @@ body:has(.not-for-sale--oos) .restock-rocket-wrapper-inline {
   padding: 0.3rem 0.9rem 0.5rem 1rem;
   font-size: 13px;
   filter: drop-shadow(-1px 0px 15px #000000) drop-shadow(0px 0px 15px #000000) drop-shadow(0px 0px 100px #000000);
-  font-family: 'Gill Sans Nova';
+  font-family: 'gill-sans-nova';
   letter-spacing:1px !important;
 }
 .product .product-gallery-swiper .swiper-pagination {
