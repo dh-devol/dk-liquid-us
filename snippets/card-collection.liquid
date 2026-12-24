@@ -78,7 +78,12 @@
       {%- endif -%}
       {%- if card_collection == blank -%}
         <div class="card__media">
-          {{ placeholder_image | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- assign devol_placeholder = images['devol-product-thumbnail.jpg'] -%}
+            {{
+              devol_placeholder
+              | image_url: width: 1200
+              | image_tag: alt: ''
+            }}
         </div>
       {%- else -%}
         <div class="card__content">

@@ -36,7 +36,7 @@
             style="--animation-order: {{ forloop.index }};"
           {% endif %}
         >
-          {%- assign placeholder_image_index = forloop.index0 | modulo: 4 | plus: 1 -%}
+          {%- assign devol_placeholder = images['devol-product-thumbnail.jpg'] -%}
           {%- case block.type -%}
             {%- when 'image' -%}
               <div class="collage-card {% if section.settings.card_styles == 'none' %}global-media-settings{% else %}card-wrapper {{ section.settings.card_styles }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
@@ -86,30 +86,32 @@
                       }}
                     {%- endif -%}
                   {%- else -%}
-                    {{ 'detailed-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                    {{
+                      devol_placeholder
+                      | image_url: width: 1200
+                      | image_tag: alt: ''
+                    }}
                   {%- endif -%}
                 </div>
               </div>
             {%- when 'product' -%}
-              {%- assign placeholder_image = 'product-apparel-' | append: placeholder_image_index -%}
               {% render 'card-product',
                 card_product: block.settings.product,
                 media_aspect_ratio: 'adapt',
                 show_secondary_image: block.settings.second_image,
                 extend_height: true,
-                placeholder_image: placeholder_image,
+                placeholder_image: devol_placeholder,
                 skip_styles: skip_card_product_styles
               %}
               {% assign skip_card_product_styles = true %}
             {%- when 'collection' -%}
-              {%- assign placeholder_image = 'collection-apparel-' | append: placeholder_image_index -%}
               {% render 'card-collection',
                 card_collection: block.settings.collection,
                 media_aspect_ratio: 'adapt',
                 columns: 2,
                 extend_height: true,
                 wrapper_class: section.settings.card_styles,
-                placeholder_image: placeholder_image
+                placeholder_image: devol_placeholder
               %}
             {%- when 'video' -%}
               <div class="collage-card {% if section.settings.card_styles == 'none' %}global-media-settings{% else %}{{ section.settings.card_styles }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
@@ -154,7 +156,11 @@
                             | image_tag: sizes: sizes, widths: '550, 720, 990, 1100, 1500, 2200, 3000'
                           }}
                         {%- else -%}
-                          {{ 'hero-apparel-3' | placeholder_svg_tag: 'placeholder-svg placeholder' }}
+                          {{
+                            devol_placeholder
+                            | image_url: width: 1200
+                            | image_tag: alt: ''
+                          }}
                         {%- endif -%}
                       </div>
                     </button>

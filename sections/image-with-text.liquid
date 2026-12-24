@@ -55,7 +55,12 @@
                 | image_tag: sizes: sizes, widths: widths, fetchpriority: fetch_priority
               }}
             {%- else -%}
-              {{ 'detailed-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- assign devol_placeholder = images['devol-product-thumbnail.jpg'] -%}
+              {{
+                devol_placeholder
+                | image_url: width: 1200
+                | image_tag: alt: ''
+              }}
             {%- endif -%}
           </div>
         </div>
