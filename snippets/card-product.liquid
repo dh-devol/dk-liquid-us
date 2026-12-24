@@ -754,11 +754,12 @@
           <div
             class="media media--transparent"
           >
-            {%- if placeholder_image -%}
-              {{ placeholder_image | placeholder_svg_tag: 'placeholder-svg' }}
-            {%- else -%}
-              {{ 'product-apparel-2' | placeholder_svg_tag: 'placeholder-svg' }}
-            {% endif %}
+            {%- assign devol_placeholder = images['devol-product-thumbnail.jpg'] -%}
+              {{
+                devol_placeholder
+                | image_url: width: 1200
+                | image_tag: alt: ''
+              }}
           </div>
         </div>
       </div>

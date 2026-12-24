@@ -81,8 +81,7 @@
           {%- endfor -%}
         {%- else -%}
           {% for i in (1..section.settings.post_limit) -%}
-            {%- assign placeholder_image_index = forloop.index0 | modulo: 3 | plus: 1 -%}
-            {%- assign placeholder_image = 'blog-apparel-' | append: placeholder_image_index -%}
+            {%- assign devol_placeholder = images['devol-product-thumbnail.jpg'] -%}
             <li
               id="Slide-{{ section.id }}-{{ forloop.index }}"
               class="blog__post grid__item article slider__slide slider__slide--full-width{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
@@ -107,7 +106,11 @@
                     {%- if section.settings.show_image == true -%}
                       <div class="article-card__image-wrapper card__media">
                         <div class="article-card__image media">
-                          {{ placeholder_image | placeholder_svg_tag: 'blog-placeholder-svg' }}
+                          {{
+                            devol_placeholder
+                            | image_url: width: 1200
+                            | image_tag: alt: ''
+                          }}
                         </div>
                       </div>
                     {%- endif -%}

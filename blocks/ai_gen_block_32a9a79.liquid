@@ -232,7 +232,12 @@
         </picture>
       {% else %}
         <div class="ai-image-content-block__placeholder-{{ ai_gen_id }}">
-          {{ 'image' | placeholder_svg_tag }}
+          {%- assign devol_placeholder = images['devol-product-thumbnail.jpg'] -%}
+            {{
+              devol_placeholder
+              | image_url: width: 1200
+              | image_tag: alt: ''
+            }}
           <div class="ai-image-content-block__empty-state-{{ ai_gen_id }}">
             Add an image to get started
           </div>

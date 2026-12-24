@@ -71,7 +71,12 @@
             | image_tag: sizes: sizes, widths: '375, 750, 1100, 1500, 1780, 2000, 3000, 3840', alt: alt
           }}
         {%- else -%}
-          {{ 'hero-apparel-3' | placeholder_svg_tag: 'placeholder-svg placeholder' }}
+          {%- assign devol_placeholder = images['devol-product-thumbnail.jpg'] -%}
+            {{
+              devol_placeholder
+              | image_url: width: 1200
+              | image_tag: alt: ''
+            }}
         {%- endif -%}
         <span class="deferred-media__poster-button motion-reduce">
           <span class="svg-wrapper">

@@ -165,7 +165,12 @@
                           >
                         </div>
                       {%- else -%}
-                        {{ 'image' | placeholder_svg_tag: 'placeholder-svg placeholder' }}
+                        {%- assign devol_placeholder = images['devol-product-thumbnail.jpg'] -%}
+                        {{
+                          devol_placeholder
+                          | image_url: width: 1200
+                          | image_tag: alt: ''
+                        }}
                       {%- endif -%}
                     </div>
                 {%- endcase -%}
