@@ -135,7 +135,7 @@
     "matching_tag": "Flooring",
     "cart_qty_limit_max_2": 9999,
     "enable_banner": true,
-    "banner_text": "<p><a href=\"/pages/delivery\">Orders are unlikely to arrive before Christmas, items will be dispatched up to 23rd December.</a></p>",
+    "banner_text": "<p><a href=\"/pages/delivery\">Orders will not be dispatched until our workshops reopen on 4th January.</a></p>",
     "url_add": "/collections/\n/products/\n/pages/shop\n/pages/collections\n/pages/ordering-online\n/pages/payments\n/pages/delivery\n/pages/returns\n/pages/help-faqs\n/pages/flooring\n/pages/online-accessory-sales\n/pages/our-brochure-book",
     "sec_menu": "mobile-secondary-menu",
     "mobilemenu": "dropdown-mobile-menu",
