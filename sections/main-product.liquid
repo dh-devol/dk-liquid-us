@@ -632,7 +632,7 @@
 {%- if select_option_blocks.size > 0 and product.metafields.custom.addon_select_metaobject.value != blank -%}
   <script src="{{ 'product-select-options.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
-
+<script src="{{ 'vimeo.js' | asset_url }}" defer="defer"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   getLiveRegion();
@@ -980,11 +980,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const swiperEl = document.querySelector('.product-gallery-swiper');
     if (!swiperEl) return;
 
-    const isMobile = window.matchMedia('(max-width: 749px)').matches;
+    const isMobile = window.matchMedia('(max-width: 767px)').matches;
+    const hasVideo = Boolean(swiperEl.querySelector('video'));
 
     const options = {
       slidesPerView: 1,
-      loop: true,
+      loop: !hasVideo,
+      rewind: hasVideo,
+      preventInteractionOnTransition: false,
+      loopPreventsSliding: false,
       pagination: {
         el: '.product-gallery-swiper .swiper-pagination',
         type: 'fraction',
@@ -992,13 +996,13 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       on: {
       init(swiper) {
-        syncSlideVideos(swiper, true);
+        syncSlideVideos(swiper);
       },
       slideChange(swiper) {
         syncSlideVideos(swiper);
       },
       transitionEnd(swiper) {
-        syncSlideVideos(swiper, true);
+        syncSlideVideos(swiper);
       }
     }
     };
@@ -1008,6 +1012,7 @@ document.addEventListener("DOMContentLoaded", () => {
       options.spaceBetween = 0;
     } else {
       // Desktop: fade transition with navigation buttons
+      options.allowTouchMove = false;
       options.effect = 'fade';
       options.fadeEffect = {
         crossFade: true
@@ -1019,58 +1024,211 @@ document.addEventListener("DOMContentLoaded", () => {
         prevEl: '.swiper-button-prev',
       };
     }
-function syncSlideVideos(swiper, pauseInactive = false) {
+function syncSlideVideos(swiper) {
       const activeSlide = swiper.slides[swiper.activeIndex];
-      swiper.el.querySelectorAll('video').forEach((video) => {
-        const slide = video.closest('.swiper-slide');
-        const isActive = slide === activeSlide;
 
-        if (isActive) {
-          video.muted = true;
-          video.loop = true;
-          video.play().catch(() => {
+      swiper.el.querySelectorAll('.product-video-wrap').forEach((wrap) => {
+        const media = wrap.bannerMedia;
+        if (!media) return;
+
+        const slide = wrap.closest('.swiper-slide');
+
+        const isVisible =
+          slide === activeSlide &&
+          swiper.el.galleryInView === true;
+
+        wrap.galleryVisible = isVisible;
+
+        const shouldPlay =
+          isVisible && wrap.dataset.userPaused !== 'true';
+
+        const button = wrap.querySelector('.product-video-toggle');
+        const iframe = wrap.querySelector('iframe');
+
+        if (button) button.tabIndex = isVisible ? 0 : -1;
+        if (iframe) iframe.tabIndex = isVisible ? 0 : -1;
+
+        const state = shouldPlay ? 'true' : 'false';
+
+        if (wrap.dataset.galleryPlaying === state) return;
+        wrap.dataset.galleryPlaying = state;
+
+        // Send pause immediately instead of waiting behind play
+        if (!shouldPlay) {
+          media.pause().catch((error) => {
+            console.warn('Product gallery pause failed:', error);
           });
-        } else if (pauseInactive){
-          video.pause();
+
+          return;
         }
+
+        media.play()
+          .then(() => {
+            // The user may have left the slide while play was pending.
+            if (wrap.dataset.galleryPlaying !== 'true') {
+              return media.pause();
+            }
+          })
+          .catch((error) => {
+            console.warn('Product gallery playback failed:', error);
+          });
       });
     }
-      
       swiperEl.querySelectorAll('.product-video-wrap').forEach((wrap) => {
+        if (wrap.dataset.videoReady === 'true') return;
+        
     const video = wrap.querySelector('video');
+    const iframe = wrap.querySelector('iframe');
     const button = wrap.querySelector('.product-video-toggle');
-    const icon = button.querySelector('span');
+    const icon = button?.querySelector('span');
 
-    function updateButton() {
-      const paused = video.paused || video.ended;
+    if ((!video && !iframe) || !button || !icon) return;
 
-      button.setAttribute(
-        'aria-label',
-        paused ? 'Play video' : 'Pause video'
-      );
+      // Vimeo's SDK must load before initialising an iframe.
+      if (!video && !window.Vimeo?.Player) return;
 
-      icon.innerHTML = paused
-      ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>'
-      : '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
-    }
+      const updateButton = (paused) => {
+        button.setAttribute(
+          'aria-label',
+          paused ? 'Play video' : 'Pause video'
+        );
 
-    button.addEventListener('click', (event) => {
-      event.stopPropagation();
+        icon.innerHTML = paused
+          ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>'
+          : '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+      };
 
-      if (video.paused || video.ended) {
-        video.play().catch(updateButton);
+      let media;
+
+      if (video) {
+        video.muted = true;
+        video.playsInline = true;
+        video.preload = 'auto';
+        video.loop = true;
+
+        const mobile = window.matchMedia('(max-width: 767px)').matches;
+
+        const videoSrc = mobile
+          ? video.dataset.mobileSrc || video.dataset.desktopSrc
+          : video.dataset.desktopSrc;
+
+        if (videoSrc) {
+          video.src = videoSrc;
+          video.load();
+        }
+
+        media = {
+          play: () => video.play(),
+          pause: () => {
+            video.pause();
+            console.log('Native pause branch ran:', video.paused);
+            return Promise.resolve();
+          },
+          getPaused: () => Promise.resolve(
+            video.paused || video.ended
+          ),
+        };
+
+        video.addEventListener('play', () => updateButton(false));
+        video.addEventListener('pause', () => updateButton(true));
+        video.addEventListener('ended', () => updateButton(true));
       } else {
-        video.pause();
+        const player = new window.Vimeo.Player(iframe);
+
+        // Prepare once; playback waits for these settings.
+        const ready = player.ready().then(async () => {
+          await player.setVolume(0);
+          await player.setLoop(true);
+        });
+
+        media = {
+          play: async () => {
+            await ready;
+            return player.play();
+          },
+          pause: async () => {
+            await ready;
+            return player.pause();
+          },
+          getPaused: async () => {
+            await ready;
+            return player.getPaused();
+          },
+        };
+
+        player.on('play', () => updateButton(false));
+        player.on('pause', () => updateButton(true));
+        player.on('ended', () => updateButton(true));
       }
+
+      wrap.bannerMedia = media;
+      wrap.dataset.videoReady = 'true';
+
+      button.addEventListener('click', async (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+
+        console.count('Gallery toggle handler');
+
+console.log('Clicked player:', {
+  nativeVideo: Boolean(video),
+  paused: video?.paused,
+  visible: wrap.galleryVisible,
+  busy: wrap.galleryToggleBusy,
+});
+        if (wrap.galleryToggleBusy || !wrap.galleryVisible) return;
+        wrap.galleryToggleBusy = true;
+
+        try {
+          const paused = await media.getPaused();
+
+          // Recheck after the asynchronous Vimeo response.
+          if (!wrap.galleryVisible) return;
+
+          wrap.dataset.userPaused = paused ? 'false' : 'true';
+
+          const swiper = swiperEl.swiper;
+
+          if (swiper) {
+            // Force reconciliation, even if the previous desired state
+            // doesn't match the player's actual state.
+            delete wrap.dataset.galleryPlaying;
+            syncSlideVideos(swiper);
+          }
+        } catch (error) {
+          console.warn('Product video control failed:', error);
+        } finally {
+          wrap.galleryToggleBusy = false;
+        }
+      });
+
+      updateButton(true);
     });
 
-    video.addEventListener('play', updateButton);
-    video.addEventListener('pause', updateButton);
-    video.addEventListener('ended', updateButton);
-    updateButton();
-  });
-    new Swiper(swiperEl, options);
+    // Initialise only after the native and Vimeo players are set up.
+    swiperEl.galleryInView = false;
+
+    const swiper = new Swiper(swiperEl, options);
+
+    const visibilityObserver = new IntersectionObserver(
+      ([entry]) => {
+        swiperEl.galleryInView =
+          entry.isIntersecting &&
+          entry.intersectionRatio >= 0.25;
+
+        syncSlideVideos(swiper);
+      },
+      { threshold: [0, 0.25] }
+    );
+
+    visibilityObserver.observe(swiperEl);
+
+    swiper.on('destroy', () => {
+      visibilityObserver.disconnect();
+    });
   }
+
+  initSwiperGallery();
 
   function initAccordionScript(root) {
     const scope = root || document;

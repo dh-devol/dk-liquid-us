@@ -2,6 +2,7 @@
 {{ 'component-slider.css' | asset_url | stylesheet_tag }}
 {{ 'component-slideshow.css' | asset_url | stylesheet_tag }}
 {{ 'component-gallery-slideshow.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'vimeo.js' | asset_url }}" defer="defer"></script>
 <style>
   .gallery-slideshow:not(.gallery-initialized) .slideshow__slide:not(:first-child) {
     display: none !important;
@@ -185,8 +186,10 @@
       {% endif %}
       {% assign video = slide.slide_1_video.value %}
       {% assign mobile_video = slide.slide_1_video_mobile.value %}
+      {% assign external_desktop = slide.external_video_link.value.url %}
+      {% assign external_mobile = slide.external_video_link_mobile.value.url %}
 
-      {% if title != blank or image != blank or video != blank  %}
+      {% if title != blank or image != blank or video != blank or external_desktop != blank or external_mobile != blank %}
         <div
           class="slideshow__slide grid__item grid--1-col slider__slide{% if has_overlay_text %} has-overlay-text banner--has-overlay-content{% endif %}"
           id="Slide-{{ section.id }}-{{ forloop.index }}"
@@ -211,7 +214,7 @@
             }
           </style>
           <div class="slideshow__media banner__media media">
-            {% if video == blank %}
+            {% if image != blank %}
                <picture class="slideshow__images">
                 {% if mobile_image != blank %}
                   <source
@@ -248,7 +251,7 @@
                   }}
                 {%- endif -%}
               </picture>
-            {% else %}
+            {% elsif video != blank %}
               {% assign desktop_source = video.sources | where: 'mime_type', 'video/mp4' | first %}
               {% assign mobile_source = mobile_video.sources | where: 'mime_type', 'video/mp4' | first %}
 
@@ -266,6 +269,28 @@
                   {% endif %}
                   class="banner-media-video"
                 ></video>
+
+                <button
+                  type="button"
+                  class="banner-video-toggle"
+                  aria-label="Play video"
+                >
+                  <span aria-hidden="true">▶</span>
+                </button>
+              </div>
+
+            {% elsif external_desktop != blank or external_mobile != blank %}
+              <div class="banner-video-wrap">
+      
+                <iframe
+                  title="vimeo-player" 
+                  data-desktop-src="{{ external_desktop | escape}}"
+                  data-mobile-src="{{ external_mobile | escape}}"
+                  frameborder="0" 
+                  referrerpolicy="strict-origin-when-cross-origin" 
+                  allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"   
+                  allowfullscreen
+                ></iframe>
 
                 <button
                   type="button"
@@ -384,6 +409,26 @@
 {%- if request.design_mode -%}
   <script src="{{ 'theme-editor.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
+
+<script>
+  function updateExternalVideos() {
+  const isMobile = window.innerWidth <= 767;
+
+  document.querySelectorAll('.banner-video-wrap iframe').forEach(iframe => {
+    const videoSrc = isMobile
+      ? iframe.dataset.mobileSrc
+      : iframe.dataset.desktopSrc;
+
+    if (iframe.src !== videoSrc) {
+      iframe.src = videoSrc;
+    }
+  });
+}
+
+updateExternalVideos();
+
+window.addEventListener('resize', updateExternalVideos);
+</script>
 
 {% schema %}
 {
