@@ -978,12 +978,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const swiperEl = document.querySelector('.product-gallery-swiper');
     if (!swiperEl) return;
 
-    const isMobile = window.matchMedia('(max-width: 749px)').matches;
+    const isMobile = window.matchMedia('(max-width: 767px)').matches;
+    const hasVideo = Boolean(swiperEl.querySelector('video'));
 
     const options = {
       slidesPerView: 1,
-      loop: false,
-      rewind: true,
+      loop: !hasVideo,
+      rewind: hasVideo,
+      preventInteractionOnTransition: false,
+      loopPreventsSliding: false,
       pagination: {
         el: '.product-gallery-swiper .swiper-pagination',
         type: 'fraction',
@@ -1007,6 +1010,7 @@ document.addEventListener("DOMContentLoaded", () => {
       options.spaceBetween = 0;
     } else {
       // Desktop: fade transition with navigation buttons
+      options.allowTouchMove = false;
       options.effect = 'fade';
       options.fadeEffect = {
         crossFade: true
